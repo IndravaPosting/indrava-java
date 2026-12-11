@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates Operations.java and Api.java from openapi.json. Standard library only.
+"""Generates Operations.java, Api.java, EventType.java and WebhookEvents.java from openapi.json. Standard library only.
 
     python3 scripts/generate.py
 """
@@ -65,4 +65,55 @@ for g, items in groups.items():
     out = out.rstrip("\n") + "\n    }\n"
 out += "}\n"
 (OUT / "Api.java").write_text(out)
-print(f"{len(ops)} operations, {len(groups)} groups")
+
+schemas = spec["components"]["schemas"]
+types = schemas["WebhookEventType"]["enum"]
+
+
+def pascal(t):
+    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[._]", t))
+
+
+def record(rname, s, implements, indent):
+    """A Java record for an object schema; nested objects become nested records."""
+    nested = []
+
+    def jtype(prop, s):
+        if "$ref" in s:
+            s = schemas[s["$ref"].split("/")[-1]]
+        t = s.get("type")
+        if isinstance(t, list):
+            t = next((x for x in t if x != "null"), None)
+        if t == "object" and s.get("properties"):
+            nested.append(record(pascal(prop), s, "", indent + "    "))
+            return pascal(prop)
+        if t == "array":
+            return f"List<{jtype(prop + 'Item', s.get('items', {}))}>"
+        return {"string": "String", "number": "Double", "integer": "Long", "boolean": "Boolean"}.get(t, "JsonNode")
+
+    req = s.get("required", [])
+    fields = [f"{jtype(k, v)} {k + '_' if k in RESERVED else k}" for k, v in s.get("properties", {}).items()]
+    optional = [k for k in s.get("properties", {}) if k not in req]
+    note = f"/** Optional (may be null): {', '.join(optional)}. */\n{indent}" if optional else ""
+    body = "".join("\n" + n for n in nested)
+    return f"{indent}{note}public record {rname}({', '.join(fields)}){implements} {{{body}{indent if body else ''}}}\n"
+
+
+records = [record(pascal(t) + "Data", schemas[pascal(t) + "Data"], " implements Data", "    ") for t in types]
+(OUT / "WebhookEvents.java").write_text(
+    head + "import com.fasterxml.jackson.databind.JsonNode;\nimport java.util.List;\n\n"
+    + "/** The payload ({@code data}) of every webhook event, one record per {@link EventType}. */\npublic final class WebhookEvents {\n    private WebhookEvents() {}\n\n"
+    + "    /** The {@code data} of any event: test it with {@code instanceof}. */\n    public sealed interface Data permits "
+    + ", ".join(pascal(t) + "Data" for t in types) + " {}\n\n" + "\n".join(records) + "}\n"
+)
+consts = ",\n".join(
+    f"    /** {doc(schemas[pascal(t) + 'Event'].get('description', t))} */\n    {re.sub(r'[^A-Z0-9]+', '_', t.upper())}({j(t)}, WebhookEvents.{pascal(t)}Data.class)" for t in types
+)
+(OUT / "EventType.java").write_text(
+    head + "/** Every webhook event type, with the record its {@code data} is read into. */\npublic enum EventType {\n" + consts + ";\n\n"
+    + "    public final String value;\n    public final Class<? extends WebhookEvents.Data> dataClass;\n\n"
+    + "    EventType(String value, Class<? extends WebhookEvents.Data> dataClass) {\n        this.value = value;\n        this.dataClass = dataClass;\n    }\n\n"
+    + "    /** The type named {@code value}, or null for a type this version does not know. */\n    public static EventType from(String value) {\n"
+    + "        for (EventType t : values()) {\n            if (t.value.equals(value)) {\n                return t;\n            }\n        }\n        return null;\n    }\n}\n"
+)
+print(f"{len(ops)} operations, {len(groups)} groups, {len(types)} webhook events")

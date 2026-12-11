@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Typed webhook events: `EventType` (every event type), one record per event's `data` in `WebhookEvents`
+  (a sealed `WebhookEvents.Data`), and the envelope `WebhookEvent`.
+- `Webhooks.verify(rawBody, headers, secret)`: checks the signature and age of a delivery and returns the typed event.
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

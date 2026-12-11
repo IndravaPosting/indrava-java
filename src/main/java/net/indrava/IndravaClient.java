@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * {@code client.posts.list(Map.of("limit", 10))} or {@code client.call("posts.list", input)}.
  */
 public final class IndravaClient extends Api {
-    public static final String VERSION = "0.2.1";
+    public static final String VERSION = "0.2.2";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 

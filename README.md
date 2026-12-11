@@ -13,12 +13,12 @@ only dependency is Jackson.
 <dependency>
   <groupId>net.indrava</groupId>
   <artifactId>indrava-java</artifactId>
-  <version>0.2.1</version>
+  <version>0.2.2</version>
 </dependency>
 ```
 
 ```kotlin
-implementation("net.indrava:indrava-java:0.2.1")
+implementation("net.indrava:indrava-java:0.2.2")
 ```
 
 ## Quickstart
@@ -41,6 +41,20 @@ JsonNode post = client.call("posts.save", Map.of(
 ```
 
 More in [`examples/`](examples): list channels, schedule a post with an uploaded image, page through posts.
+
+## Webhooks
+
+Verify a delivery with the raw body, the request headers and the endpoint's signing secret. It throws
+`Webhooks.VerificationException` when the signature does not match or the delivery is older than 5 minutes.
+
+```java
+WebhookEvent event = Webhooks.verify(rawBody, headers, System.getenv("INDRAVA_WEBHOOK_SECRET"));
+if (event.data() instanceof WebhookEvents.PostPublishedData d) {
+    System.out.println(d.postId());
+}
+```
+
+`EventType` lists every event type; `event.raw()` is the whole body.
 
 ## How it works
 
