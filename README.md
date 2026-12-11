@@ -13,12 +13,12 @@ only dependency is Jackson.
 <dependency>
   <groupId>net.indrava</groupId>
   <artifactId>indrava-java</artifactId>
-  <version>0.2.4</version>
+  <version>0.2.5</version>
 </dependency>
 ```
 
 ```kotlin
-implementation("net.indrava:indrava-java:0.2.4")
+implementation("net.indrava:indrava-java:0.2.5")
 ```
 
 ## Quickstart

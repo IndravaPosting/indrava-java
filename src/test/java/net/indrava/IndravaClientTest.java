@@ -187,12 +187,15 @@ class IndravaClientTest {
     void matchChannels() throws Exception {
         ObjectMapper m = new ObjectMapper();
         JsonNode chs = m.readTree("[{\"id\":\"c1\",\"name\":\"Crossly\",\"provider\":\"instagram\",\"handle\":\"crosslycommerce\"},"
-                + "{\"id\":\"c2\",\"name\":\"Crossly\",\"provider\":\"tiktok\",\"handle\":null}]");
+                + "{\"id\":\"c2\",\"name\":\"Crossly\",\"provider\":\"tiktok\",\"handle\":null},"
+                + "{\"id\":\"c3\",\"name\":\"Partners\",\"provider\":\"discord-broadcast\",\"broadcast\":true}]");
         JsonNode sets = m.readTree("[{\"name\":\"Launch\",\"channelIds\":[\"c2\"]}]");
         assertEquals(List.of("c1"), IndravaClient.matchChannels("@crosslycommerce", chs, sets));
         assertEquals(List.of("c2"), IndravaClient.matchChannels("tiktok", chs, sets));
         assertEquals(List.of("c2"), IndravaClient.matchChannels("launch", chs, sets));
         assertEquals(List.of("c1", "c2"), IndravaClient.matchChannels("all", chs, sets));
+        assertEquals(List.of("c1", "c2", "c3"), IndravaClient.matchChannels("all+broadcast", chs, sets));
+        assertEquals(List.of("c3"), IndravaClient.matchChannels("partners", chs, sets));
         assertTrue(assertThrows(IllegalArgumentException.class, () -> IndravaClient.matchChannels("crossly", chs, sets)).getMessage().contains("matches 2"));
         assertTrue(assertThrows(IllegalArgumentException.class, () -> IndravaClient.matchChannels("x", chs, sets)).getMessage().contains("No channel"));
     }

@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * {@code client.posts.list(Map.of("limit", 10))} or {@code client.call("posts.list", input)}.
  */
 public final class IndravaClient extends Api {
-    public static final String VERSION = "0.2.4";
+    public static final String VERSION = "0.2.5";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
@@ -404,7 +404,11 @@ public final class IndravaClient extends Api {
     public static List<String> matchChannels(String word, JsonNode channels, JsonNode sets) {
         List<JsonNode> all = new ArrayList<>();
         channels.forEach(all::add);
+        // a broadcast channel fans out to partners: only "all+broadcast" or its own name sends there
         if (word.equals("all")) {
+            return all.stream().filter(c -> !c.path("broadcast").asBoolean(false)).map(c -> c.path("id").asText()).toList();
+        }
+        if (word.equals("all+broadcast")) {
             return all.stream().map(c -> c.path("id").asText()).toList();
         }
         if (all.stream().anyMatch(c -> c.path("id").asText().equals(word))) {
