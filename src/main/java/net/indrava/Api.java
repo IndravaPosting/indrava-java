@@ -9,62 +9,269 @@ public abstract class Api {
     /** Calls an operation by its id. */
     public abstract JsonNode call(String operation, Map<String, ?> input);
 
+    public final Access access = new Access();
     public final Advocacy advocacy = new Advocacy();
     public final Agent agent = new Agent();
     public final Ai ai = new Ai();
     public final AiTools aiTools = new AiTools();
+    public final AiWriting aiWriting = new AiWriting();
     public final Analytics analytics = new Analytics();
     public final AnalyticsPrefs analyticsPrefs = new AnalyticsPrefs();
     public final Approvals approvals = new Approvals();
+    public final Audit audit = new Audit();
     public final Automations automations = new Automations();
+    public final Billing billing = new Billing();
     public final Bio bio = new Bio();
+    public final Board board = new Board();
+    public final BrandKit brandKit = new BrandKit();
+    public final Branding branding = new Branding();
     public final Broadcasts broadcasts = new Broadcasts();
     public final Bulk bulk = new Bulk();
+    public final Campaigns campaigns = new Campaigns();
+    public final ChannelMove channelMove = new ChannelMove();
     public final ChannelSets channelSets = new ChannelSets();
     public final Channels channels = new Channels();
     public final Clients clients = new Clients();
     public final Comments comments = new Comments();
     public final Competitors competitors = new Competitors();
+    public final Compose compose = new Compose();
+    public final ComposePrefs composePrefs = new ComposePrefs();
     public final Connections connections = new Connections();
+    public final Contacts contacts = new Contacts();
     public final Designs designs = new Designs();
+    public final Destinations destinations = new Destinations();
+    public final Developers developers = new Developers();
+    public final Drips drips = new Drips();
     public final Embed embed = new Embed();
+    public final Evergreen evergreen = new Evergreen();
     public final Feeds feeds = new Feeds();
+    public final Flags flags = new Flags();
+    public final Ga ga = new Ga();
+    public final Handoff handoff = new Handoff();
+    public final Home home = new Home();
     public final Ideas ideas = new Ideas();
     public final Inbox inbox = new Inbox();
     public final InboxIntel inboxIntel = new InboxIntel();
     public final Info info = new Info();
+    public final Knowledge knowledge = new Knowledge();
     public final Limits limits = new Limits();
     public final Links links = new Links();
+    public final Listening listening = new Listening();
+    public final Lists lists = new Lists();
     public final Lookup lookup = new Lookup();
     public final Media media = new Media();
     public final MediaJobs mediaJobs = new MediaJobs();
     public final MediaOrganise mediaOrganise = new MediaOrganise();
+    public final MediaSubmit mediaSubmit = new MediaSubmit();
     public final Members members = new Members();
     public final Mentions mentions = new Mentions();
     public final Notifications notifications = new Notifications();
     public final Pause pause = new Pause();
+    public final Planning planning = new Planning();
     public final PostHistory postHistory = new PostHistory();
     public final PostNotes postNotes = new PostNotes();
+    public final PostRepost postRepost = new PostRepost();
     public final PostRules postRules = new PostRules();
     public final PostStats postStats = new PostStats();
     public final PostTags postTags = new PostTags();
     public final Posts posts = new Posts();
+    public final Preferences preferences = new Preferences();
     public final Queue queue = new Queue();
     public final Recurring recurring = new Recurring();
     public final Reports reports = new Reports();
+    public final Research research = new Research();
     public final ReviewLinks reviewLinks = new ReviewLinks();
     public final SetTemplates setTemplates = new SetTemplates();
+    public final Settings settings = new Settings();
     public final Signatures signatures = new Signatures();
     public final Slots slots = new Slots();
     public final Snippets snippets = new Snippets();
+    public final Stock stock = new Stock();
     public final Tags tags = new Tags();
     public final Tasks tasks = new Tasks();
+    public final Ugc ugc = new Ugc();
     public final Usage usage = new Usage();
+    public final Views views = new Views();
     public final Watermarks watermarks = new Watermarks();
     public final Webhooks webhooks = new Webhooks();
+    public final WorkspaceDeletion workspaceDeletion = new WorkspaceDeletion();
+    public final XCredits xCredits = new XCredits();
+
+    /** Operations of `access`. */
+    public final class Access {
+        /** Give a member a role and the own-posts-only switch (PUT /settings/access/members/{userId}) */
+        public JsonNode assign(Map<String, ?> input) {
+            return call("access.assign", input);
+        }
+
+        /** Give a member a role and the own-posts-only switch (PUT /settings/access/members/{userId}) */
+        public JsonNode assign() {
+            return call("access.assign", Map.of());
+        }
+
+        /** Who can use one channel (GET /channels/{id}/access) */
+        public JsonNode forChannel(Map<String, ?> input) {
+            return call("access.forChannel", input);
+        }
+
+        /** Who can use one channel (GET /channels/{id}/access) */
+        public JsonNode forChannel() {
+            return call("access.forChannel", Map.of());
+        }
+
+        /** Get the workspace's access overlay (GET /settings/access) */
+        public JsonNode overview(Map<String, ?> input) {
+            return call("access.overview", input);
+        }
+
+        /** Get the workspace's access overlay (GET /settings/access) */
+        public JsonNode overview() {
+            return call("access.overview", Map.of());
+        }
+
+        /** Delete a custom role (DELETE /settings/access/roles/{id}) */
+        public JsonNode removeRole(Map<String, ?> input) {
+            return call("access.removeRole", input);
+        }
+
+        /** Delete a custom role (DELETE /settings/access/roles/{id}) */
+        public JsonNode removeRole() {
+            return call("access.removeRole", Map.of());
+        }
+
+        /** Create or update a custom role (POST /settings/access/roles) */
+        public JsonNode saveRole(Map<String, ?> input) {
+            return call("access.saveRole", input);
+        }
+
+        /** Create or update a custom role (POST /settings/access/roles) */
+        public JsonNode saveRole() {
+            return call("access.saveRole", Map.of());
+        }
+
+        /** Set one member's level on one channel (PUT /settings/access/members/{userId}/channels/{channelId}) */
+        public JsonNode setChannel(Map<String, ?> input) {
+            return call("access.setChannel", input);
+        }
+
+        /** Set one member's level on one channel (PUT /settings/access/members/{userId}/channels/{channelId}) */
+        public JsonNode setChannel() {
+            return call("access.setChannel", Map.of());
+        }
+    }
 
     /** Operations of `advocacy`. */
     public final class Advocacy {
+        /** Add advocates by email (POST /advocacy/advocates) */
+        public JsonNode advocateAdd(Map<String, ?> input) {
+            return call("advocacy.advocateAdd", input);
+        }
+
+        /** Add advocates by email (POST /advocacy/advocates) */
+        public JsonNode advocateAdd() {
+            return call("advocacy.advocateAdd", Map.of());
+        }
+
+        /** Add a workspace member as an advocate (POST /advocacy/advocates/member) */
+        public JsonNode advocateAddMember(Map<String, ?> input) {
+            return call("advocacy.advocateAddMember", input);
+        }
+
+        /** Add a workspace member as an advocate (POST /advocacy/advocates/member) */
+        public JsonNode advocateAddMember() {
+            return call("advocacy.advocateAddMember", Map.of());
+        }
+
+        /** Mail an advocate their link again (POST /advocacy/advocates/{id}/invite) */
+        public JsonNode advocateInvite(Map<String, ?> input) {
+            return call("advocacy.advocateInvite", input);
+        }
+
+        /** Mail an advocate their link again (POST /advocacy/advocates/{id}/invite) */
+        public JsonNode advocateInvite() {
+            return call("advocacy.advocateInvite", Map.of());
+        }
+
+        /** Get an advocate's personal link (POST /advocacy/advocates/{id}/link) */
+        public JsonNode advocateLink(Map<String, ?> input) {
+            return call("advocacy.advocateLink", input);
+        }
+
+        /** Get an advocate's personal link (POST /advocacy/advocates/{id}/link) */
+        public JsonNode advocateLink() {
+            return call("advocacy.advocateLink", Map.of());
+        }
+
+        /** Remove an advocate (DELETE /advocacy/advocates/{id}) */
+        public JsonNode advocateRemove(Map<String, ?> input) {
+            return call("advocacy.advocateRemove", input);
+        }
+
+        /** Remove an advocate (DELETE /advocacy/advocates/{id}) */
+        public JsonNode advocateRemove() {
+            return call("advocacy.advocateRemove", Map.of());
+        }
+
+        /** One advocate's advocacy figures (GET /advocacy/advocates/{advocateId}/report) */
+        public JsonNode advocateReport(Map<String, ?> input) {
+            return call("advocacy.advocateReport", input);
+        }
+
+        /** One advocate's advocacy figures (GET /advocacy/advocates/{advocateId}/report) */
+        public JsonNode advocateReport() {
+            return call("advocacy.advocateReport", Map.of());
+        }
+
+        /** Withdraw an advocate's links (POST /advocacy/advocates/{id}/revoke) */
+        public JsonNode advocateRevoke(Map<String, ?> input) {
+            return call("advocacy.advocateRevoke", input);
+        }
+
+        /** Withdraw an advocate's links (POST /advocacy/advocates/{id}/revoke) */
+        public JsonNode advocateRevoke() {
+            return call("advocacy.advocateRevoke", Map.of());
+        }
+
+        /** Change an advocate (PATCH /advocacy/advocates/{id}) */
+        public JsonNode advocateUpdate(Map<String, ?> input) {
+            return call("advocacy.advocateUpdate", input);
+        }
+
+        /** Change an advocate (PATCH /advocacy/advocates/{id}) */
+        public JsonNode advocateUpdate() {
+            return call("advocacy.advocateUpdate", Map.of());
+        }
+
+        /** List a programme's advocates (GET /advocacy/advocates) */
+        public JsonNode advocates(Map<String, ?> input) {
+            return call("advocacy.advocates", input);
+        }
+
+        /** List a programme's advocates (GET /advocacy/advocates) */
+        public JsonNode advocates() {
+            return call("advocacy.advocates", Map.of());
+        }
+
+        /** Read the programme's feed now (POST /advocacy/programs/{programId}/feed/run) */
+        public JsonNode feedRun(Map<String, ?> input) {
+            return call("advocacy.feedRun", input);
+        }
+
+        /** Read the programme's feed now (POST /advocacy/programs/{programId}/feed/run) */
+        public JsonNode feedRun() {
+            return call("advocacy.feedRun", Map.of());
+        }
+
+        /** Make a draft story from a post (POST /advocacy/stories/from-post) */
+        public JsonNode fromPost(Map<String, ?> input) {
+            return call("advocacy.fromPost", input);
+        }
+
+        /** Make a draft story from a post (POST /advocacy/stories/from-post) */
+        public JsonNode fromPost() {
+            return call("advocacy.fromPost", Map.of());
+        }
+
         /** Advocacy leaderboard: points, shares and clicks per advocate (GET /advocacy/leaderboard) */
         public JsonNode leaderboard(Map<String, ?> input) {
             return call("advocacy.leaderboard", input);
@@ -73,6 +280,66 @@ public abstract class Api {
         /** Advocacy leaderboard: points, shares and clicks per advocate (GET /advocacy/leaderboard) */
         public JsonNode leaderboard() {
             return call("advocacy.leaderboard", Map.of());
+        }
+
+        /** Delete an advocacy programme (DELETE /advocacy/programs/{id}) */
+        public JsonNode programRemove(Map<String, ?> input) {
+            return call("advocacy.programRemove", input);
+        }
+
+        /** Delete an advocacy programme (DELETE /advocacy/programs/{id}) */
+        public JsonNode programRemove() {
+            return call("advocacy.programRemove", Map.of());
+        }
+
+        /** Create or update an advocacy programme (POST /advocacy/programs) */
+        public JsonNode programSave(Map<String, ?> input) {
+            return call("advocacy.programSave", input);
+        }
+
+        /** Create or update an advocacy programme (POST /advocacy/programs) */
+        public JsonNode programSave() {
+            return call("advocacy.programSave", Map.of());
+        }
+
+        /** List advocacy programmes (GET /advocacy/programs) */
+        public JsonNode programs(Map<String, ?> input) {
+            return call("advocacy.programs", input);
+        }
+
+        /** List advocacy programmes (GET /advocacy/programs) */
+        public JsonNode programs() {
+            return call("advocacy.programs", Map.of());
+        }
+
+        /** Advocacy report of a programme (GET /advocacy/report) */
+        public JsonNode report(Map<String, ?> input) {
+            return call("advocacy.report", input);
+        }
+
+        /** Advocacy report of a programme (GET /advocacy/report) */
+        public JsonNode report() {
+            return call("advocacy.report", Map.of());
+        }
+
+        /** Advocacy report as CSV (GET /advocacy/report/csv) */
+        public JsonNode reportCsv(Map<String, ?> input) {
+            return call("advocacy.reportCsv", input);
+        }
+
+        /** Advocacy report as CSV (GET /advocacy/report/csv) */
+        public JsonNode reportCsv() {
+            return call("advocacy.reportCsv", Map.of());
+        }
+
+        /** Schedule a story to the caller's own channels (POST /advocacy/stories/{storyId}/schedule) */
+        public JsonNode schedule(Map<String, ?> input) {
+            return call("advocacy.schedule", input);
+        }
+
+        /** Schedule a story to the caller's own channels (POST /advocacy/stories/{storyId}/schedule) */
+        public JsonNode schedule() {
+            return call("advocacy.schedule", Map.of());
         }
 
         /** List advocacy stories (GET /advocacy/stories) */
@@ -85,6 +352,16 @@ public abstract class Api {
             return call("advocacy.stories", Map.of());
         }
 
+        /** Delete a story (DELETE /advocacy/stories/{id}) */
+        public JsonNode storyRemove(Map<String, ?> input) {
+            return call("advocacy.storyRemove", input);
+        }
+
+        /** Delete a story (DELETE /advocacy/stories/{id}) */
+        public JsonNode storyRemove() {
+            return call("advocacy.storyRemove", Map.of());
+        }
+
         /** Create or update an advocacy story (a draft until published) (POST /advocacy/stories) */
         public JsonNode storySave(Map<String, ?> input) {
             return call("advocacy.storySave", input);
@@ -93,6 +370,66 @@ public abstract class Api {
         /** Create or update an advocacy story (a draft until published) (POST /advocacy/stories) */
         public JsonNode storySave() {
             return call("advocacy.storySave", Map.of());
+        }
+
+        /** Publish, archive or reopen a story (POST /advocacy/stories/{id}/status) */
+        public JsonNode storyStatus(Map<String, ?> input) {
+            return call("advocacy.storyStatus", input);
+        }
+
+        /** Publish, archive or reopen a story (POST /advocacy/stories/{id}/status) */
+        public JsonNode storyStatus() {
+            return call("advocacy.storyStatus", Map.of());
+        }
+
+        /** Accept or decline a suggestion (POST /advocacy/suggestions/{id}/decision) */
+        public JsonNode suggestionDecide(Map<String, ?> input) {
+            return call("advocacy.suggestionDecide", input);
+        }
+
+        /** Accept or decline a suggestion (POST /advocacy/suggestions/{id}/decision) */
+        public JsonNode suggestionDecide() {
+            return call("advocacy.suggestionDecide", Map.of());
+        }
+
+        /** List advocates' story suggestions (GET /advocacy/suggestions) */
+        public JsonNode suggestions(Map<String, ?> input) {
+            return call("advocacy.suggestions", input);
+        }
+
+        /** List advocates' story suggestions (GET /advocacy/suggestions) */
+        public JsonNode suggestions() {
+            return call("advocacy.suggestions", Map.of());
+        }
+
+        /** Delete a topic (DELETE /advocacy/topics/{id}) */
+        public JsonNode topicRemove(Map<String, ?> input) {
+            return call("advocacy.topicRemove", input);
+        }
+
+        /** Delete a topic (DELETE /advocacy/topics/{id}) */
+        public JsonNode topicRemove() {
+            return call("advocacy.topicRemove", Map.of());
+        }
+
+        /** Create or rename a topic (POST /advocacy/topics) */
+        public JsonNode topicSave(Map<String, ?> input) {
+            return call("advocacy.topicSave", input);
+        }
+
+        /** Create or rename a topic (POST /advocacy/topics) */
+        public JsonNode topicSave() {
+            return call("advocacy.topicSave", Map.of());
+        }
+
+        /** List a programme's topics (GET /advocacy/topics) */
+        public JsonNode topics(Map<String, ?> input) {
+            return call("advocacy.topics", input);
+        }
+
+        /** List a programme's topics (GET /advocacy/topics) */
+        public JsonNode topics() {
+            return call("advocacy.topics", Map.of());
         }
     }
 
@@ -111,6 +448,36 @@ public abstract class Api {
 
     /** Operations of `ai`. */
     public final class Ai {
+        /** Check a post before it is scheduled (POST /posts/check) */
+        public JsonNode check(Map<String, ?> input) {
+            return call("ai.check", input);
+        }
+
+        /** Check a post before it is scheduled (POST /posts/check) */
+        public JsonNode check() {
+            return call("ai.check", Map.of());
+        }
+
+        /** List where each platform takes an AI-generated declaration (GET /ai/disclosure) */
+        public JsonNode disclosure(Map<String, ?> input) {
+            return call("ai.disclosure", input);
+        }
+
+        /** List where each platform takes an AI-generated declaration (GET /ai/disclosure) */
+        public JsonNode disclosure() {
+            return call("ai.disclosure", Map.of());
+        }
+
+        /** Write a post for each channel, in each channel's voice (POST /ai/channel-drafts) */
+        public JsonNode draft(Map<String, ?> input) {
+            return call("ai.draft", input);
+        }
+
+        /** Write a post for each channel, in each channel's voice (POST /ai/channel-drafts) */
+        public JsonNode draft() {
+            return call("ai.draft", Map.of());
+        }
+
         /** List the image and video generators and the credits left (GET /media/generate/options) */
         public JsonNode generation(Map<String, ?> input) {
             return call("ai.generation", input);
@@ -131,6 +498,36 @@ public abstract class Api {
             return call("ai.image", Map.of());
         }
 
+        /** Rewrite a post with a named action (POST /ai/rewrite-action) */
+        public JsonNode rewrite(Map<String, ?> input) {
+            return call("ai.rewrite", input);
+        }
+
+        /** Rewrite a post with a named action (POST /ai/rewrite-action) */
+        public JsonNode rewrite() {
+            return call("ai.rewrite", Map.of());
+        }
+
+        /** Cut a long text into thread parts that fit a channel (POST /posts/split) */
+        public JsonNode split(Map<String, ?> input) {
+            return call("ai.split", input);
+        }
+
+        /** Cut a long text into thread parts that fit a channel (POST /posts/split) */
+        public JsonNode split() {
+            return call("ai.split", Map.of());
+        }
+
+        /** Get whether AI is available and this month's use (GET /ai/status) */
+        public JsonNode status(Map<String, ?> input) {
+            return call("ai.status", input);
+        }
+
+        /** Get whether AI is available and this month's use (GET /ai/status) */
+        public JsonNode status() {
+            return call("ai.status", Map.of());
+        }
+
         /** Start generating a video into the media library (POST /media/generate/video) */
         public JsonNode videoStart(Map<String, ?> input) {
             return call("ai.videoStart", input);
@@ -149,6 +546,36 @@ public abstract class Api {
         /** Get the state of a video generation (GET /media/generate/video/{id}) */
         public JsonNode videoStatus() {
             return call("ai.videoStatus", Map.of());
+        }
+
+        /** Get the brand voice (GET /ai/voice) */
+        public JsonNode voiceGet(Map<String, ?> input) {
+            return call("ai.voice.get", input);
+        }
+
+        /** Get the brand voice (GET /ai/voice) */
+        public JsonNode voiceGet() {
+            return call("ai.voice.get", Map.of());
+        }
+
+        /** Learn the voice again from the best posts and the examples (POST /ai/voice/regenerate) */
+        public JsonNode voiceRegenerate(Map<String, ?> input) {
+            return call("ai.voice.regenerate", input);
+        }
+
+        /** Learn the voice again from the best posts and the examples (POST /ai/voice/regenerate) */
+        public JsonNode voiceRegenerate() {
+            return call("ai.voice.regenerate", Map.of());
+        }
+
+        /** Set the brand voice (PUT /ai/voice) */
+        public JsonNode voiceSave(Map<String, ?> input) {
+            return call("ai.voice.save", input);
+        }
+
+        /** Set the brand voice (PUT /ai/voice) */
+        public JsonNode voiceSave() {
+            return call("ai.voice.save", Map.of());
         }
     }
 
@@ -235,8 +662,311 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `aiWriting`. */
+    public final class AiWriting {
+        /** Get a channel's AI queue filler (GET /ai/autofill/{channelId}) */
+        public JsonNode autofillGet(Map<String, ?> input) {
+            return call("aiWriting.autofill.get", input);
+        }
+
+        /** Get a channel's AI queue filler (GET /ai/autofill/{channelId}) */
+        public JsonNode autofillGet() {
+            return call("aiWriting.autofill.get", Map.of());
+        }
+
+        /** Fill a channel's next empty slot, or its week, now (POST /ai/autofill/{channelId}/run) */
+        public JsonNode autofillRun(Map<String, ?> input) {
+            return call("aiWriting.autofill.run", input);
+        }
+
+        /** Fill a channel's next empty slot, or its week, now (POST /ai/autofill/{channelId}/run) */
+        public JsonNode autofillRun() {
+            return call("aiWriting.autofill.run", Map.of());
+        }
+
+        /** Set a channel's AI queue filler (PUT /ai/autofill/{channelId}) */
+        public JsonNode autofillSet(Map<String, ?> input) {
+            return call("aiWriting.autofill.set", input);
+        }
+
+        /** Set a channel's AI queue filler (PUT /ai/autofill/{channelId}) */
+        public JsonNode autofillSet() {
+            return call("aiWriting.autofill.set", Map.of());
+        }
+
+        /** Write one draft per topic for a channel (POST /ai/batch) */
+        public JsonNode batch(Map<String, ?> input) {
+            return call("aiWriting.batch", input);
+        }
+
+        /** Write one draft per topic for a channel (POST /ai/batch) */
+        public JsonNode batch() {
+            return call("aiWriting.batch", Map.of());
+        }
+
+        /** List the built-in writing styles, prompt categories, prompts and commands (GET /ai/catalogue) */
+        public JsonNode catalogue(Map<String, ?> input) {
+            return call("aiWriting.catalogue", input);
+        }
+
+        /** List the built-in writing styles, prompt categories, prompts and commands (GET /ai/catalogue) */
+        public JsonNode catalogue() {
+            return call("aiWriting.catalogue", Map.of());
+        }
+
+        /** Apply a free instruction to a post or a selection (POST /ai/command) */
+        public JsonNode command(Map<String, ?> input) {
+            return call("aiWriting.command", input);
+        }
+
+        /** Apply a free instruction to a post or a selection (POST /ai/command) */
+        public JsonNode command() {
+            return call("aiWriting.command", Map.of());
+        }
+
+        /** Read the text of a document, audio or video file (POST /ai/extract/file) */
+        public JsonNode extractFile(Map<String, ?> input) {
+            return call("aiWriting.extract.file", input);
+        }
+
+        /** Read the text of a document, audio or video file (POST /ai/extract/file) */
+        public JsonNode extractFile() {
+            return call("aiWriting.extract.file", Map.of());
+        }
+
+        /** Read the text of a web page or YouTube video (POST /ai/extract/url) */
+        public JsonNode extractUrl(Map<String, ?> input) {
+            return call("aiWriting.extract.url", input);
+        }
+
+        /** Read the text of a web page or YouTube video (POST /ai/extract/url) */
+        public JsonNode extractUrl() {
+            return call("aiWriting.extract.url", Map.of());
+        }
+
+        /** Judge a post's opening line (POST /ai/hooks/check) */
+        public JsonNode hooksCheck(Map<String, ?> input) {
+            return call("aiWriting.hooks.check", input);
+        }
+
+        /** Judge a post's opening line (POST /ai/hooks/check) */
+        public JsonNode hooksCheck() {
+            return call("aiWriting.hooks.check", Map.of());
+        }
+
+        /** Write thread ideas, opening hooks, a rewritten hook, a story version or endings (POST /ai/hooks) */
+        public JsonNode hooksRun(Map<String, ?> input) {
+            return call("aiWriting.hooks.run", input);
+        }
+
+        /** Write thread ideas, opening hooks, a rewritten hook, a story version or endings (POST /ai/hooks) */
+        public JsonNode hooksRun() {
+            return call("aiWriting.hooks.run", Map.of());
+        }
+
+        /** List standing instructions (GET /ai/instructions) */
+        public JsonNode instructionsList(Map<String, ?> input) {
+            return call("aiWriting.instructions.list", input);
+        }
+
+        /** List standing instructions (GET /ai/instructions) */
+        public JsonNode instructionsList() {
+            return call("aiWriting.instructions.list", Map.of());
+        }
+
+        /** Set a standing instruction for a command (PUT /ai/instructions) */
+        public JsonNode instructionsSet(Map<String, ?> input) {
+            return call("aiWriting.instructions.set", input);
+        }
+
+        /** Set a standing instruction for a command (PUT /ai/instructions) */
+        public JsonNode instructionsSet() {
+            return call("aiWriting.instructions.set", Map.of());
+        }
+
+        /** Get the workspace's own AI model (GET /settings/ai-key) */
+        public JsonNode ownKeyGet(Map<String, ?> input) {
+            return call("aiWriting.ownKey.get", input);
+        }
+
+        /** Get the workspace's own AI model (GET /settings/ai-key) */
+        public JsonNode ownKeyGet() {
+            return call("aiWriting.ownKey.get", Map.of());
+        }
+
+        /** Stop using the workspace's own AI model (DELETE /settings/ai-key) */
+        public JsonNode ownKeyRemove(Map<String, ?> input) {
+            return call("aiWriting.ownKey.remove", input);
+        }
+
+        /** Stop using the workspace's own AI model (DELETE /settings/ai-key) */
+        public JsonNode ownKeyRemove() {
+            return call("aiWriting.ownKey.remove", Map.of());
+        }
+
+        /** Use the workspace's own AI model (PUT /settings/ai-key) */
+        public JsonNode ownKeySave(Map<String, ?> input) {
+            return call("aiWriting.ownKey.save", input);
+        }
+
+        /** Use the workspace's own AI model (PUT /settings/ai-key) */
+        public JsonNode ownKeySave() {
+            return call("aiWriting.ownKey.save", Map.of());
+        }
+
+        /** Predict a draft's engagement on a channel (POST /ai/predict) */
+        public JsonNode predict(Map<String, ?> input) {
+            return call("aiWriting.predict", input);
+        }
+
+        /** Predict a draft's engagement on a channel (POST /ai/predict) */
+        public JsonNode predict() {
+            return call("aiWriting.predict", Map.of());
+        }
+
+        /** List saved prompts (GET /ai/prompts) */
+        public JsonNode promptsList(Map<String, ?> input) {
+            return call("aiWriting.prompts.list", input);
+        }
+
+        /** List saved prompts (GET /ai/prompts) */
+        public JsonNode promptsList() {
+            return call("aiWriting.prompts.list", Map.of());
+        }
+
+        /** Delete a saved prompt (DELETE /ai/prompts/{id}) */
+        public JsonNode promptsRemove(Map<String, ?> input) {
+            return call("aiWriting.prompts.remove", input);
+        }
+
+        /** Delete a saved prompt (DELETE /ai/prompts/{id}) */
+        public JsonNode promptsRemove() {
+            return call("aiWriting.prompts.remove", Map.of());
+        }
+
+        /** Save a prompt (POST /ai/prompts) */
+        public JsonNode promptsSave(Map<String, ?> input) {
+            return call("aiWriting.prompts.save", input);
+        }
+
+        /** Save a prompt (POST /ai/prompts) */
+        public JsonNode promptsSave() {
+            return call("aiWriting.prompts.save", Map.of());
+        }
+
+        /** Save generated texts as drafts (POST /ai/drafts) */
+        public JsonNode saveDrafts(Map<String, ?> input) {
+            return call("aiWriting.saveDrafts", input);
+        }
+
+        /** Save generated texts as drafts (POST /ai/drafts) */
+        public JsonNode saveDrafts() {
+            return call("aiWriting.saveDrafts", Map.of());
+        }
+
+        /** Rewrite a post as spintax (POST /ai/spintax) */
+        public JsonNode spintax(Map<String, ?> input) {
+            return call("aiWriting.spintax", input);
+        }
+
+        /** Rewrite a post as spintax (POST /ai/spintax) */
+        public JsonNode spintax() {
+            return call("aiWriting.spintax", Map.of());
+        }
+
+        /** Write a first batch of drafts: one per category per channel (POST /ai/strategy/drafts) */
+        public JsonNode strategyDrafts(Map<String, ?> input) {
+            return call("aiWriting.strategy.drafts", input);
+        }
+
+        /** Write a first batch of drafts: one per category per channel (POST /ai/strategy/drafts) */
+        public JsonNode strategyDrafts() {
+            return call("aiWriting.strategy.drafts", Map.of());
+        }
+
+        /** Propose platforms, content categories and a weekly schedule (POST /ai/strategy) */
+        public JsonNode strategyPropose(Map<String, ?> input) {
+            return call("aiWriting.strategy.propose", input);
+        }
+
+        /** Propose platforms, content categories and a weekly schedule (POST /ai/strategy) */
+        public JsonNode strategyPropose() {
+            return call("aiWriting.strategy.propose", Map.of());
+        }
+
+        /** Translate a post into several languages (POST /ai/translations) */
+        public JsonNode translate(Map<String, ?> input) {
+            return call("aiWriting.translate", input);
+        }
+
+        /** Translate a post into several languages (POST /ai/translations) */
+        public JsonNode translate() {
+            return call("aiWriting.translate", Map.of());
+        }
+
+        /** Write 3 to 5 scored versions of a post per channel (POST /ai/versions) */
+        public JsonNode versions(Map<String, ?> input) {
+            return call("aiWriting.versions", input);
+        }
+
+        /** Write 3 to 5 scored versions of a post per channel (POST /ai/versions) */
+        public JsonNode versions() {
+            return call("aiWriting.versions", Map.of());
+        }
+
+        /** Record an edit to, or rejection of, an AI text (POST /ai/voice/feedback) */
+        public JsonNode voiceLearningFeedback(Map<String, ?> input) {
+            return call("aiWriting.voiceLearning.feedback", input);
+        }
+
+        /** Record an edit to, or rejection of, an AI text (POST /ai/voice/feedback) */
+        public JsonNode voiceLearningFeedback() {
+            return call("aiWriting.voiceLearning.feedback", Map.of());
+        }
+
+        /** Queue learning the voice from past posts (POST /ai/voice/learn) */
+        public JsonNode voiceLearningFromPosts(Map<String, ?> input) {
+            return call("aiWriting.voiceLearning.fromPosts", input);
+        }
+
+        /** Queue learning the voice from past posts (POST /ai/voice/learn) */
+        public JsonNode voiceLearningFromPosts() {
+            return call("aiWriting.voiceLearning.fromPosts", Map.of());
+        }
+
+        /** Learn the voice from past posts now (POST /ai/voice/learn-now) */
+        public JsonNode voiceLearningFromPostsNow(Map<String, ?> input) {
+            return call("aiWriting.voiceLearning.fromPostsNow", input);
+        }
+
+        /** Learn the voice from past posts now (POST /ai/voice/learn-now) */
+        public JsonNode voiceLearningFromPostsNow() {
+            return call("aiWriting.voiceLearning.fromPostsNow", Map.of());
+        }
+
+        /** Learn voice, audience and products from a web page (POST /ai/voice/learn-website) */
+        public JsonNode voiceLearningFromWebsite(Map<String, ?> input) {
+            return call("aiWriting.voiceLearning.fromWebsite", input);
+        }
+
+        /** Learn voice, audience and products from a web page (POST /ai/voice/learn-website) */
+        public JsonNode voiceLearningFromWebsite() {
+            return call("aiWriting.voiceLearning.fromWebsite", Map.of());
+        }
+    }
+
     /** Operations of `analytics`. */
     public final class Analytics {
+        /** Every post of a period, made in Indrava or found on the platform (GET /analytics/all-posts) */
+        public JsonNode allPosts(Map<String, ?> input) {
+            return call("analytics.allPosts", input);
+        }
+
+        /** Every post of a period, made in Indrava or found on the platform (GET /analytics/all-posts) */
+        public JsonNode allPosts() {
+            return call("analytics.allPosts", Map.of());
+        }
+
         /** A channel's audience by age, gender, country, city and language (GET /analytics/channels/{id}/audience) */
         public JsonNode audience(Map<String, ?> input) {
             return call("analytics.audience", input);
@@ -317,6 +1047,46 @@ public abstract class Api {
             return call("analytics.overview", Map.of());
         }
 
+        /** List the platforms that report numbers (GET /analytics/platforms) */
+        public JsonNode platforms(Map<String, ?> input) {
+            return call("analytics.platforms", input);
+        }
+
+        /** List the platforms that report numbers (GET /analytics/platforms) */
+        public JsonNode platforms() {
+            return call("analytics.platforms", Map.of());
+        }
+
+        /** Latest totals of each post published in the last 90 days (GET /analytics/post-totals) */
+        public JsonNode postTotals(Map<String, ?> input) {
+            return call("analytics.postTotals", input);
+        }
+
+        /** Latest totals of each post published in the last 90 days (GET /analytics/post-totals) */
+        public JsonNode postTotals() {
+            return call("analytics.postTotals", Map.of());
+        }
+
+        /** The latest numbers of many posts, per channel (GET /analytics/posts/latest) */
+        public JsonNode postsLatest(Map<String, ?> input) {
+            return call("analytics.postsLatest", input);
+        }
+
+        /** The latest numbers of many posts, per channel (GET /analytics/posts/latest) */
+        public JsonNode postsLatest() {
+            return call("analytics.postsLatest", Map.of());
+        }
+
+        /** Everything a client report needs for one period (GET /analytics/report) */
+        public JsonNode report(Map<String, ?> input) {
+            return call("analytics.report", input);
+        }
+
+        /** Everything a client report needs for one period (GET /analytics/report) */
+        public JsonNode report() {
+            return call("analytics.report", Map.of());
+        }
+
         /** Read posts made outside Indrava and the audience split now (POST /analytics/sync-external) */
         public JsonNode syncExternal(Map<String, ?> input) {
             return call("analytics.syncExternal", input);
@@ -325,6 +1095,16 @@ public abstract class Api {
         /** Read posts made outside Indrava and the audience split now (POST /analytics/sync-external) */
         public JsonNode syncExternal() {
             return call("analytics.syncExternal", Map.of());
+        }
+
+        /** When the numbers were last read and when the next reads run (GET /analytics/sync-status) */
+        public JsonNode syncStatus(Map<String, ?> input) {
+            return call("analytics.syncStatus", input);
+        }
+
+        /** When the numbers were last read and when the next reads run (GET /analytics/sync-status) */
+        public JsonNode syncStatus() {
+            return call("analytics.syncStatus", Map.of());
         }
 
         /** Performance per tag in a period (GET /analytics/tags) */
@@ -350,6 +1130,96 @@ public abstract class Api {
 
     /** Operations of `analyticsPrefs`. */
     public final class AnalyticsPrefs {
+        /** Add a note to the charts on one day (POST /analytics/annotations) */
+        public JsonNode addAnnotation(Map<String, ?> input) {
+            return call("analyticsPrefs.addAnnotation", input);
+        }
+
+        /** Add a note to the charts on one day (POST /analytics/annotations) */
+        public JsonNode addAnnotation() {
+            return call("analyticsPrefs.addAnnotation", Map.of());
+        }
+
+        /** Chart notes of a period (GET /analytics/annotations) */
+        public JsonNode annotations(Map<String, ?> input) {
+            return call("analyticsPrefs.annotations", input);
+        }
+
+        /** Chart notes of a period (GET /analytics/annotations) */
+        public JsonNode annotations() {
+            return call("analyticsPrefs.annotations", Map.of());
+        }
+
+        /** List the workspace's metric goals (GET /analytics/goals) */
+        public JsonNode goals(Map<String, ?> input) {
+            return call("analyticsPrefs.goals", input);
+        }
+
+        /** List the workspace's metric goals (GET /analytics/goals) */
+        public JsonNode goals() {
+            return call("analyticsPrefs.goals", Map.of());
+        }
+
+        /** The analytics tiles and columns the caller chose (GET /analytics/metric-set) */
+        public JsonNode metricSet(Map<String, ?> input) {
+            return call("analyticsPrefs.metricSet", input);
+        }
+
+        /** The analytics tiles and columns the caller chose (GET /analytics/metric-set) */
+        public JsonNode metricSet() {
+            return call("analyticsPrefs.metricSet", Map.of());
+        }
+
+        /** Score one channel's week again now (POST /analytics/takeaways/{channelId}/refresh) */
+        public JsonNode refreshTakeaway(Map<String, ?> input) {
+            return call("analyticsPrefs.refreshTakeaway", input);
+        }
+
+        /** Score one channel's week again now (POST /analytics/takeaways/{channelId}/refresh) */
+        public JsonNode refreshTakeaway() {
+            return call("analyticsPrefs.refreshTakeaway", Map.of());
+        }
+
+        /** Delete a chart note (DELETE /analytics/annotations/{id}) */
+        public JsonNode removeAnnotation(Map<String, ?> input) {
+            return call("analyticsPrefs.removeAnnotation", input);
+        }
+
+        /** Delete a chart note (DELETE /analytics/annotations/{id}) */
+        public JsonNode removeAnnotation() {
+            return call("analyticsPrefs.removeAnnotation", Map.of());
+        }
+
+        /** Remove the goal of one metric (DELETE /settings/analytics-goals/{metric}) */
+        public JsonNode removeGoal(Map<String, ?> input) {
+            return call("analyticsPrefs.removeGoal", input);
+        }
+
+        /** Remove the goal of one metric (DELETE /settings/analytics-goals/{metric}) */
+        public JsonNode removeGoal() {
+            return call("analyticsPrefs.removeGoal", Map.of());
+        }
+
+        /** Choose the analytics tiles and columns to show (PUT /analytics/metric-set) */
+        public JsonNode saveMetricSet(Map<String, ?> input) {
+            return call("analyticsPrefs.saveMetricSet", input);
+        }
+
+        /** Choose the analytics tiles and columns to show (PUT /analytics/metric-set) */
+        public JsonNode saveMetricSet() {
+            return call("analyticsPrefs.saveMetricSet", Map.of());
+        }
+
+        /** Set the goal of one metric (PUT /settings/analytics-goals) */
+        public JsonNode setGoal(Map<String, ?> input) {
+            return call("analyticsPrefs.setGoal", input);
+        }
+
+        /** Set the goal of one metric (PUT /settings/analytics-goals) */
+        public JsonNode setGoal() {
+            return call("analyticsPrefs.setGoal", Map.of());
+        }
+
         /** The weekly score and suggestions of each channel (GET /analytics/takeaways) */
         public JsonNode takeaways(Map<String, ?> input) {
             return call("analyticsPrefs.takeaways", input);
@@ -393,6 +1263,16 @@ public abstract class Api {
             return call("approvals.list", Map.of());
         }
 
+        /** Record an approval given outside Indrava (POST /settings/approvals/record) */
+        public JsonNode recordElsewhere(Map<String, ?> input) {
+            return call("approvals.recordElsewhere", input);
+        }
+
+        /** Record an approval given outside Indrava (POST /settings/approvals/record) */
+        public JsonNode recordElsewhere() {
+            return call("approvals.recordElsewhere", Map.of());
+        }
+
         /** Submit up to 100 drafts for approval in one call (POST /posts/submissions) */
         public JsonNode requestMany(Map<String, ?> input) {
             return call("approvals.requestMany", input);
@@ -401,6 +1281,26 @@ public abstract class Api {
         /** Submit up to 100 drafts for approval in one call (POST /posts/submissions) */
         public JsonNode requestMany() {
             return call("approvals.requestMany", Map.of());
+        }
+
+        /** Get the approval workflow of the workspace or one client (GET /settings/approvals) */
+        public JsonNode settingsGet(Map<String, ?> input) {
+            return call("approvals.settings.get", input);
+        }
+
+        /** Get the approval workflow of the workspace or one client (GET /settings/approvals) */
+        public JsonNode settingsGet() {
+            return call("approvals.settings.get", Map.of());
+        }
+
+        /** Set the approval workflow of the workspace or one client (PUT /settings/approvals) */
+        public JsonNode settingsSet(Map<String, ?> input) {
+            return call("approvals.settings.set", input);
+        }
+
+        /** Set the approval workflow of the workspace or one client (PUT /settings/approvals) */
+        public JsonNode settingsSet() {
+            return call("approvals.settings.set", Map.of());
         }
 
         /** Submit a draft: for approval, or straight to the calendar when none is needed (POST /posts/{postId}/submit) */
@@ -422,10 +1322,73 @@ public abstract class Api {
         public JsonNode withdraw() {
             return call("approvals.withdraw", Map.of());
         }
+
+        /** List named approval workflows (GET /settings/approvals/workflows) */
+        public JsonNode workflowsList(Map<String, ?> input) {
+            return call("approvals.workflows.list", input);
+        }
+
+        /** List named approval workflows (GET /settings/approvals/workflows) */
+        public JsonNode workflowsList() {
+            return call("approvals.workflows.list", Map.of());
+        }
+
+        /** Delete a named approval workflow (DELETE /settings/approvals/workflows/{id}) */
+        public JsonNode workflowsRemove(Map<String, ?> input) {
+            return call("approvals.workflows.remove", input);
+        }
+
+        /** Delete a named approval workflow (DELETE /settings/approvals/workflows/{id}) */
+        public JsonNode workflowsRemove() {
+            return call("approvals.workflows.remove", Map.of());
+        }
+
+        /** Create or replace a named approval workflow (POST /settings/approvals/workflows) */
+        public JsonNode workflowsSave(Map<String, ?> input) {
+            return call("approvals.workflows.save", input);
+        }
+
+        /** Create or replace a named approval workflow (POST /settings/approvals/workflows) */
+        public JsonNode workflowsSave() {
+            return call("approvals.workflows.save", Map.of());
+        }
+    }
+
+    /** Operations of `audit`. */
+    public final class Audit {
+        /** List the actions the audit trail records (GET /settings/audit/actions) */
+        public JsonNode actions(Map<String, ?> input) {
+            return call("audit.actions", input);
+        }
+
+        /** List the actions the audit trail records (GET /settings/audit/actions) */
+        public JsonNode actions() {
+            return call("audit.actions", Map.of());
+        }
+
+        /** List the workspace's audit trail (GET /settings/audit) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("audit.list", input);
+        }
+
+        /** List the workspace's audit trail (GET /settings/audit) */
+        public JsonNode list() {
+            return call("audit.list", Map.of());
+        }
     }
 
     /** Operations of `automations`. */
     public final class Automations {
+        /** Platforms comment rules work on (GET /automations/comment-providers) */
+        public JsonNode commentProviders(Map<String, ?> input) {
+            return call("automations.commentProviders", input);
+        }
+
+        /** Platforms comment rules work on (GET /automations/comment-providers) */
+        public JsonNode commentProviders() {
+            return call("automations.commentProviders", Map.of());
+        }
+
         /** People who gave an address in an automation flow (GET /automations/contacts) */
         public JsonNode contacts(Map<String, ?> input) {
             return call("automations.contacts", input);
@@ -434,6 +1397,26 @@ public abstract class Api {
         /** People who gave an address in an automation flow (GET /automations/contacts) */
         public JsonNode contacts() {
             return call("automations.contacts", Map.of());
+        }
+
+        /** Flow contacts as CSV (GET /automations/contacts/csv) */
+        public JsonNode contactsCsv(Map<String, ?> input) {
+            return call("automations.contactsCsv", input);
+        }
+
+        /** Flow contacts as CSV (GET /automations/contacts/csv) */
+        public JsonNode contactsCsv() {
+            return call("automations.contactsCsv", Map.of());
+        }
+
+        /** Rules each channel's new posts join by default (GET /automations/defaults) */
+        public JsonNode defaults(Map<String, ?> input) {
+            return call("automations.defaults", input);
+        }
+
+        /** Rules each channel's new posts join by default (GET /automations/defaults) */
+        public JsonNode defaults() {
+            return call("automations.defaults", Map.of());
         }
 
         /** Delete a published post at the platform (the post stays in Indrava) (DELETE /posts/{id}/published) */
@@ -466,6 +1449,16 @@ public abstract class Api {
             return call("automations.followUps", Map.of());
         }
 
+        /** The rules a post can be picked for (GET /automations/posts/{postId}) */
+        public JsonNode forPost(Map<String, ?> input) {
+            return call("automations.forPost", input);
+        }
+
+        /** The rules a post can be picked for (GET /automations/posts/{postId}) */
+        public JsonNode forPost() {
+            return call("automations.forPost", Map.of());
+        }
+
         /** Automation run history across rules, filtered by rule, status and dates (GET /automations/history) */
         public JsonNode history(Map<String, ?> input) {
             return call("automations.history", input);
@@ -474,6 +1467,16 @@ public abstract class Api {
         /** Automation run history across rules, filtered by rule, status and dates (GET /automations/history) */
         public JsonNode history() {
             return call("automations.history", Map.of());
+        }
+
+        /** A post's timed automation jobs (GET /automations/posts/{postId}/jobs) */
+        public JsonNode jobsForPost(Map<String, ?> input) {
+            return call("automations.jobsForPost", input);
+        }
+
+        /** A post's timed automation jobs (GET /automations/posts/{postId}/jobs) */
+        public JsonNode jobsForPost() {
+            return call("automations.jobsForPost", Map.of());
         }
 
         /** List automation rules (GET /automations) */
@@ -496,6 +1499,16 @@ public abstract class Api {
             return call("automations.numbers", Map.of());
         }
 
+        /** Pick a post for a rule, or take it out (POST /automations/{ruleId}/posts) */
+        public JsonNode pick(Map<String, ?> input) {
+            return call("automations.pick", input);
+        }
+
+        /** Pick a post for a rule, or take it out (POST /automations/{ruleId}/posts) */
+        public JsonNode pick() {
+            return call("automations.pick", Map.of());
+        }
+
         /** Posts ranked by how many automation runs they brought (GET /automations/posts) */
         public JsonNode postRanking(Map<String, ?> input) {
             return call("automations.postRanking", input);
@@ -506,6 +1519,16 @@ public abstract class Api {
             return call("automations.postRanking", Map.of());
         }
 
+        /** A direct-message campaign's recap (GET /automations/{ruleId}/recap) */
+        public JsonNode recap(Map<String, ?> input) {
+            return call("automations.recap", input);
+        }
+
+        /** A direct-message campaign's recap (GET /automations/{ruleId}/recap) */
+        public JsonNode recap() {
+            return call("automations.recap", Map.of());
+        }
+
         /** Delete an automation rule and its run history (DELETE /automations/{id}) */
         public JsonNode remove(Map<String, ?> input) {
             return call("automations.remove", input);
@@ -514,6 +1537,26 @@ public abstract class Api {
         /** Delete an automation rule and its run history (DELETE /automations/{id}) */
         public JsonNode remove() {
             return call("automations.remove", Map.of());
+        }
+
+        /** Set the order rules see a message in (POST /automations/order) */
+        public JsonNode reorder(Map<String, ?> input) {
+            return call("automations.reorder", input);
+        }
+
+        /** Set the order rules see a message in (POST /automations/order) */
+        public JsonNode reorder() {
+            return call("automations.reorder", Map.of());
+        }
+
+        /** Platforms a repost action works on (GET /automations/repost-providers) */
+        public JsonNode repostProviders(Map<String, ?> input) {
+            return call("automations.repostProviders", input);
+        }
+
+        /** Platforms a repost action works on (GET /automations/repost-providers) */
+        public JsonNode repostProviders() {
+            return call("automations.repostProviders", Map.of());
         }
 
         /** A rule's 50 newest runs: what it did, or why it could not (GET /automations/{ruleId}/runs) */
@@ -535,10 +1578,133 @@ public abstract class Api {
         public JsonNode save() {
             return call("automations.save", Map.of());
         }
+
+        /** Create a rule-builder rule, or with `id` change one (POST /automations/rules) */
+        public JsonNode saveRule(Map<String, ?> input) {
+            return call("automations.saveRule", input);
+        }
+
+        /** Create a rule-builder rule, or with `id` change one (POST /automations/rules) */
+        public JsonNode saveRule() {
+            return call("automations.saveRule", Map.of());
+        }
+
+        /** Set the rules a channel's new posts join (PUT /automations/defaults/{channelId}) */
+        public JsonNode setDefaults(Map<String, ?> input) {
+            return call("automations.setDefaults", input);
+        }
+
+        /** Set the rules a channel's new posts join (PUT /automations/defaults/{channelId}) */
+        public JsonNode setDefaults() {
+            return call("automations.setDefaults", Map.of());
+        }
+
+        /** Ready-made rule structures (GET /automations/templates) */
+        public JsonNode templates(Map<String, ?> input) {
+            return call("automations.templates", input);
+        }
+
+        /** Ready-made rule structures (GET /automations/templates) */
+        public JsonNode templates() {
+            return call("automations.templates", Map.of());
+        }
+
+        /** Try a comment rule without saving it (POST /automations/test) */
+        public JsonNode test(Map<String, ?> input) {
+            return call("automations.test", input);
+        }
+
+        /** Try a comment rule without saving it (POST /automations/test) */
+        public JsonNode test() {
+            return call("automations.test", Map.of());
+        }
+
+        /** Automatic answers used this month (GET /automations/usage) */
+        public JsonNode usage(Map<String, ?> input) {
+            return call("automations.usage", input);
+        }
+
+        /** Automatic answers used this month (GET /automations/usage) */
+        public JsonNode usage() {
+            return call("automations.usage", Map.of());
+        }
+    }
+
+    /** Operations of `billing`. */
+    public final class Billing {
+        /** List the workspace's invoices (GET /settings/billing/invoices) */
+        public JsonNode invoices(Map<String, ?> input) {
+            return call("billing.invoices", input);
+        }
+
+        /** List the workspace's invoices (GET /settings/billing/invoices) */
+        public JsonNode invoices() {
+            return call("billing.invoices", Map.of());
+        }
+
+        /** Preview the next invoice after a plan change (GET /settings/billing/preview) */
+        public JsonNode preview(Map<String, ?> input) {
+            return call("billing.preview", input);
+        }
+
+        /** Preview the next invoice after a plan change (GET /settings/billing/preview) */
+        public JsonNode preview() {
+            return call("billing.preview", Map.of());
+        }
+
+        /** The discount offered in place of cancelling (GET /settings/billing/retention) */
+        public JsonNode retention(Map<String, ?> input) {
+            return call("billing.retention", input);
+        }
+
+        /** The discount offered in place of cancelling (GET /settings/billing/retention) */
+        public JsonNode retention() {
+            return call("billing.retention", Map.of());
+        }
+
+        /** The workspace's plan, usage of each limit and the plans on offer (GET /usage/billing) */
+        public JsonNode status(Map<String, ?> input) {
+            return call("billing.status", input);
+        }
+
+        /** The workspace's plan, usage of each limit and the plans on offer (GET /usage/billing) */
+        public JsonNode status() {
+            return call("billing.status", Map.of());
+        }
     }
 
     /** Operations of `bio`. */
     public final class Bio {
+        /** Copy a page under a new address (POST /links/bio/{id}/clone) */
+        public JsonNode clone(Map<String, ?> input) {
+            return call("bio.clone", input);
+        }
+
+        /** Copy a page under a new address (POST /links/bio/{id}/clone) */
+        public JsonNode clone() {
+            return call("bio.clone", Map.of());
+        }
+
+        /** Read a public Linktree page into a draft (POST /links/bio/import-linktree) */
+        public JsonNode importLinktree(Map<String, ?> input) {
+            return call("bio.importLinktree", input);
+        }
+
+        /** Read a public Linktree page into a draft (POST /links/bio/import-linktree) */
+        public JsonNode importLinktree() {
+            return call("bio.importLinktree", Map.of());
+        }
+
+        /** Add a channel's last 50 posts to the grid (POST /links/bio/import-posts) */
+        public JsonNode importPosts(Map<String, ?> input) {
+            return call("bio.importPosts", input);
+        }
+
+        /** Add a channel's last 50 posts to the grid (POST /links/bio/import-posts) */
+        public JsonNode importPosts() {
+            return call("bio.importPosts", Map.of());
+        }
+
         /** List link-in-bio pages with their public addresses (GET /links/bio) */
         public JsonNode list(Map<String, ?> input) {
             return call("bio.list", input);
@@ -547,6 +1713,86 @@ public abstract class Api {
         /** List link-in-bio pages with their public addresses (GET /links/bio) */
         public JsonNode list() {
             return call("bio.list", Map.of());
+        }
+
+        /** A post's links in the page grid (GET /links/bio/posts/{postId}) */
+        public JsonNode postLinks(Map<String, ?> input) {
+            return call("bio.postLinks", input);
+        }
+
+        /** A post's links in the page grid (GET /links/bio/posts/{postId}) */
+        public JsonNode postLinks() {
+            return call("bio.postLinks", Map.of());
+        }
+
+        /** Render an unsaved page as HTML (POST /links/bio/preview) */
+        public JsonNode preview(Map<String, ?> input) {
+            return call("bio.preview", input);
+        }
+
+        /** Render an unsaved page as HTML (POST /links/bio/preview) */
+        public JsonNode preview() {
+            return call("bio.preview", Map.of());
+        }
+
+        /** Delete a link-in-bio page (DELETE /links/bio/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("bio.remove", input);
+        }
+
+        /** Delete a link-in-bio page (DELETE /links/bio/{id}) */
+        public JsonNode remove() {
+            return call("bio.remove", Map.of());
+        }
+
+        /** Delete one sign-up (DELETE /links/bio/signups/{id}) */
+        public JsonNode removeSignup(Map<String, ?> input) {
+            return call("bio.removeSignup", input);
+        }
+
+        /** Delete one sign-up (DELETE /links/bio/signups/{id}) */
+        public JsonNode removeSignup() {
+            return call("bio.removeSignup", Map.of());
+        }
+
+        /** Create or replace a link-in-bio page (POST /links/bio) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("bio.save", input);
+        }
+
+        /** Create or replace a link-in-bio page (POST /links/bio) */
+        public JsonNode save() {
+            return call("bio.save", Map.of());
+        }
+
+        /** Put a post in the page grid with its links (PUT /links/bio/posts/{postId}) */
+        public JsonNode setPostLinks(Map<String, ?> input) {
+            return call("bio.setPostLinks", input);
+        }
+
+        /** Put a post in the page grid with its links (PUT /links/bio/posts/{postId}) */
+        public JsonNode setPostLinks() {
+            return call("bio.setPostLinks", Map.of());
+        }
+
+        /** List the addresses left in a page's sign-up form (GET /links/bio/{id}/signups) */
+        public JsonNode signups(Map<String, ?> input) {
+            return call("bio.signups", input);
+        }
+
+        /** List the addresses left in a page's sign-up form (GET /links/bio/{id}/signups) */
+        public JsonNode signups() {
+            return call("bio.signups", Map.of());
+        }
+
+        /** A page's sign-ups as CSV (GET /links/bio/{id}/signups.csv) */
+        public JsonNode signupsCsv(Map<String, ?> input) {
+            return call("bio.signupsCsv", input);
+        }
+
+        /** A page's sign-ups as CSV (GET /links/bio/{id}/signups.csv) */
+        public JsonNode signupsCsv() {
+            return call("bio.signupsCsv", Map.of());
         }
 
         /** Views, clicks and click-through of a bio page (GET /links/bio/{id}/stats) */
@@ -558,10 +1804,229 @@ public abstract class Api {
         public JsonNode stats() {
             return call("bio.stats", Map.of());
         }
+
+        /** A page's numbers as CSV (GET /links/bio/{id}/stats.csv) */
+        public JsonNode statsCsv(Map<String, ?> input) {
+            return call("bio.statsCsv", input);
+        }
+
+        /** A page's numbers as CSV (GET /links/bio/{id}/stats.csv) */
+        public JsonNode statsCsv() {
+            return call("bio.statsCsv", Map.of());
+        }
+    }
+
+    /** Operations of `board`. */
+    public final class Board {
+        /** Assign posts to a member (POST /posts/board/assignee) */
+        public JsonNode assign(Map<String, ?> input) {
+            return call("board.assign", input);
+        }
+
+        /** Assign posts to a member (POST /posts/board/assignee) */
+        public JsonNode assign() {
+            return call("board.assign", Map.of());
+        }
+
+        /** Stage and assignee of posts (GET /posts/board/assignments) */
+        public JsonNode assignments(Map<String, ?> input) {
+            return call("board.assignments", input);
+        }
+
+        /** Stage and assignee of posts (GET /posts/board/assignments) */
+        public JsonNode assignments() {
+            return call("board.assignments", Map.of());
+        }
+
+        /** Next free posting times of a channel (GET /slots/{channelId}/free) */
+        public JsonNode freeSlots(Map<String, ?> input) {
+            return call("board.freeSlots", input);
+        }
+
+        /** Next free posting times of a channel (GET /slots/{channelId}/free) */
+        public JsonNode freeSlots() {
+            return call("board.freeSlots", Map.of());
+        }
+
+        /** A channel's feed grid (GET /posts/board/grid/{channelId}) */
+        public JsonNode grid(Map<String, ?> input) {
+            return call("board.grid", input);
+        }
+
+        /** A channel's feed grid (GET /posts/board/grid/{channelId}) */
+        public JsonNode grid() {
+            return call("board.grid", Map.of());
+        }
+
+        /** Move posts to a stage (POST /posts/board/stage) */
+        public JsonNode setStage(Map<String, ?> input) {
+            return call("board.setStage", input);
+        }
+
+        /** Move posts to a stage (POST /posts/board/stage) */
+        public JsonNode setStage() {
+            return call("board.setStage", Map.of());
+        }
+
+        /** Delete a board stage (DELETE /settings/board-stages/{id}) */
+        public JsonNode stageRemove(Map<String, ?> input) {
+            return call("board.stageRemove", input);
+        }
+
+        /** Delete a board stage (DELETE /settings/board-stages/{id}) */
+        public JsonNode stageRemove() {
+            return call("board.stageRemove", Map.of());
+        }
+
+        /** Reorder the board's stages (PUT /settings/board-stages/order) */
+        public JsonNode stageReorder(Map<String, ?> input) {
+            return call("board.stageReorder", input);
+        }
+
+        /** Reorder the board's stages (PUT /settings/board-stages/order) */
+        public JsonNode stageReorder() {
+            return call("board.stageReorder", Map.of());
+        }
+
+        /** Create or rename a board stage (POST /settings/board-stages) */
+        public JsonNode stageSave(Map<String, ?> input) {
+            return call("board.stageSave", input);
+        }
+
+        /** Create or rename a board stage (POST /settings/board-stages) */
+        public JsonNode stageSave() {
+            return call("board.stageSave", Map.of());
+        }
+
+        /** List the board's stages (GET /posts/board/stages) */
+        public JsonNode stages(Map<String, ?> input) {
+            return call("board.stages", input);
+        }
+
+        /** List the board's stages (GET /posts/board/stages) */
+        public JsonNode stages() {
+            return call("board.stages", Map.of());
+        }
+    }
+
+    /** Operations of `brandKit`. */
+    public final class BrandKit {
+        /** The brand kit templates are filled with (GET /designs/brand-kit) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("brandKit.get", input);
+        }
+
+        /** The brand kit templates are filled with (GET /designs/brand-kit) */
+        public JsonNode get() {
+            return call("brandKit.get", Map.of());
+        }
+
+        /** Reset the brand kit (DELETE /settings/brand-kit) */
+        public JsonNode reset(Map<String, ?> input) {
+            return call("brandKit.reset", input);
+        }
+
+        /** Reset the brand kit (DELETE /settings/brand-kit) */
+        public JsonNode reset() {
+            return call("brandKit.reset", Map.of());
+        }
+
+        /** Save the brand kit (PUT /settings/brand-kit) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("brandKit.save", input);
+        }
+
+        /** Save the brand kit (PUT /settings/brand-kit) */
+        public JsonNode save() {
+            return call("brandKit.save", Map.of());
+        }
+    }
+
+    /** Operations of `branding`. */
+    public final class Branding {
+        /** Clear the white-label brand (DELETE /settings/branding) */
+        public JsonNode clear(Map<String, ?> input) {
+            return call("branding.clear", input);
+        }
+
+        /** Clear the white-label brand (DELETE /settings/branding) */
+        public JsonNode clear() {
+            return call("branding.clear", Map.of());
+        }
+
+        /** The brand the app shows the caller (GET /settings/branding/current) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("branding.get", input);
+        }
+
+        /** The brand the app shows the caller (GET /settings/branding/current) */
+        public JsonNode get() {
+            return call("branding.get", Map.of());
+        }
+
+        /** Save the white-label brand (PUT /settings/branding) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("branding.save", input);
+        }
+
+        /** Save the white-label brand (PUT /settings/branding) */
+        public JsonNode save() {
+            return call("branding.save", Map.of());
+        }
+
+        /** The stored white-label brand (GET /settings/branding) */
+        public JsonNode settings(Map<String, ?> input) {
+            return call("branding.settings", input);
+        }
+
+        /** The stored white-label brand (GET /settings/branding) */
+        public JsonNode settings() {
+            return call("branding.settings", Map.of());
+        }
     }
 
     /** Operations of `broadcasts`. */
     public final class Broadcasts {
+        /** What went out under a broadcast campaign, per partner (GET /broadcasts/campaigns/{campaignId}/history) */
+        public JsonNode campaignsHistory(Map<String, ?> input) {
+            return call("broadcasts.campaigns.history", input);
+        }
+
+        /** What went out under a broadcast campaign, per partner (GET /broadcasts/campaigns/{campaignId}/history) */
+        public JsonNode campaignsHistory() {
+            return call("broadcasts.campaigns.history", Map.of());
+        }
+
+        /** List broadcast campaigns (GET /broadcasts/campaigns) */
+        public JsonNode campaignsList(Map<String, ?> input) {
+            return call("broadcasts.campaigns.list", input);
+        }
+
+        /** List broadcast campaigns (GET /broadcasts/campaigns) */
+        public JsonNode campaignsList() {
+            return call("broadcasts.campaigns.list", Map.of());
+        }
+
+        /** Delete a broadcast campaign (DELETE /broadcasts/campaigns/{id}) */
+        public JsonNode campaignsRemove(Map<String, ?> input) {
+            return call("broadcasts.campaigns.remove", input);
+        }
+
+        /** Delete a broadcast campaign (DELETE /broadcasts/campaigns/{id}) */
+        public JsonNode campaignsRemove() {
+            return call("broadcasts.campaigns.remove", Map.of());
+        }
+
+        /** Create a broadcast campaign, or change one with `id` (POST /broadcasts/campaigns) */
+        public JsonNode campaignsSave(Map<String, ?> input) {
+            return call("broadcasts.campaigns.save", input);
+        }
+
+        /** Create a broadcast campaign, or change one with `id` (POST /broadcasts/campaigns) */
+        public JsonNode campaignsSave() {
+            return call("broadcasts.campaigns.save", Map.of());
+        }
+
         /** Export broadcast groups and saved messages (GET /broadcasts/export) */
         public JsonNode export(Map<String, ?> input) {
             return call("broadcasts.export", input);
@@ -600,6 +2065,16 @@ public abstract class Api {
         /** Set a group's partners (PUT /broadcasts/groups/{id}/members) */
         public JsonNode groupsMembers() {
             return call("broadcasts.groups.members", Map.of());
+        }
+
+        /** Change some fields of a broadcast group (PATCH /broadcasts/groups/{id}) */
+        public JsonNode groupsPatch(Map<String, ?> input) {
+            return call("broadcasts.groups.patch", input);
+        }
+
+        /** Change some fields of a broadcast group (PATCH /broadcasts/groups/{id}) */
+        public JsonNode groupsPatch() {
+            return call("broadcasts.groups.patch", Map.of());
         }
 
         /** Delete a broadcast group (DELETE /broadcasts/groups/{id}) */
@@ -692,6 +2167,26 @@ public abstract class Api {
             return call("broadcasts.messages.versions", Map.of());
         }
 
+        /** Change the same fields on many broadcast partners (POST /broadcasts/partners/bulk) */
+        public JsonNode partnersBulk(Map<String, ?> input) {
+            return call("broadcasts.partners.bulk", input);
+        }
+
+        /** Change the same fields on many broadcast partners (POST /broadcasts/partners/bulk) */
+        public JsonNode partnersBulk() {
+            return call("broadcasts.partners.bulk", Map.of());
+        }
+
+        /** Check partner webhooks without posting (POST /broadcasts/partners/check) */
+        public JsonNode partnersCheck(Map<String, ?> input) {
+            return call("broadcasts.partners.check", input);
+        }
+
+        /** Check partner webhooks without posting (POST /broadcasts/partners/check) */
+        public JsonNode partnersCheck() {
+            return call("broadcasts.partners.check", Map.of());
+        }
+
         /** Export broadcast partners (GET /broadcasts/partners/export) */
         public JsonNode partnersExport(Map<String, ?> input) {
             return call("broadcasts.partners.export", input);
@@ -720,6 +2215,16 @@ public abstract class Api {
         /** List broadcast partners (GET /broadcasts/partners) */
         public JsonNode partnersList() {
             return call("broadcasts.partners.list", Map.of());
+        }
+
+        /** Change some fields of a broadcast partner (PATCH /broadcasts/partners/{id}) */
+        public JsonNode partnersPatch(Map<String, ?> input) {
+            return call("broadcasts.partners.patch", input);
+        }
+
+        /** Change some fields of a broadcast partner (PATCH /broadcasts/partners/{id}) */
+        public JsonNode partnersPatch() {
+            return call("broadcasts.partners.patch", Map.of());
         }
 
         /** Delete a broadcast partner (DELETE /broadcasts/partners/{id}) */
@@ -790,6 +2295,16 @@ public abstract class Api {
         /** Preview a broadcast for one partner (POST /broadcasts/preview) */
         public JsonNode preview() {
             return call("broadcasts.preview", Map.of());
+        }
+
+        /** Send a group's broadcast to its test webhook (POST /broadcasts/send-test) */
+        public JsonNode sendTest(Map<String, ?> input) {
+            return call("broadcasts.sendTest", input);
+        }
+
+        /** Send a group's broadcast to its test webhook (POST /broadcasts/send-test) */
+        public JsonNode sendTest() {
+            return call("broadcasts.sendTest", Map.of());
         }
 
         /** List what each partner received (GET /broadcasts/sends) */
@@ -875,6 +2390,16 @@ public abstract class Api {
 
     /** Operations of `bulk`. */
     public final class Bulk {
+        /** Import one row (POST /posts/bulk/row) */
+        public JsonNode createRow(Map<String, ?> input) {
+            return call("bulk.createRow", input);
+        }
+
+        /** Import one row (POST /posts/bulk/row) */
+        public JsonNode createRow() {
+            return call("bulk.createRow", Map.of());
+        }
+
         /** Export the plan as a CSV (GET /posts/export/plan) */
         public JsonNode export(Map<String, ?> input) {
             return call("bulk.export", input);
@@ -895,6 +2420,26 @@ public abstract class Api {
             return call("bulk.import", Map.of());
         }
 
+        /** Read the title and description of many addresses (POST /posts/bulk/links) */
+        public JsonNode links(Map<String, ?> input) {
+            return call("bulk.links", input);
+        }
+
+        /** Read the title and description of many addresses (POST /posts/bulk/links) */
+        public JsonNode links() {
+            return call("bulk.links", Map.of());
+        }
+
+        /** Send one pin to many boards (POST /posts/bulk/pinterest) */
+        public JsonNode pinterest(Map<String, ?> input) {
+            return call("bulk.pinterest", input);
+        }
+
+        /** Send one pin to many boards (POST /posts/bulk/pinterest) */
+        public JsonNode pinterest() {
+            return call("bulk.pinterest", Map.of());
+        }
+
         /** Download the CSV template for bulk import (GET /posts/import/template) */
         public JsonNode template(Map<String, ?> input) {
             return call("bulk.template", input);
@@ -903,6 +2448,152 @@ public abstract class Api {
         /** Download the CSV template for bulk import (GET /posts/import/template) */
         public JsonNode template() {
             return call("bulk.template", Map.of());
+        }
+
+        /** Check import rows without creating anything (POST /posts/bulk/validate) */
+        public JsonNode validate(Map<String, ?> input) {
+            return call("bulk.validate", input);
+        }
+
+        /** Check import rows without creating anything (POST /posts/bulk/validate) */
+        public JsonNode validate() {
+            return call("bulk.validate", Map.of());
+        }
+    }
+
+    /** Operations of `campaigns`. */
+    public final class Campaigns {
+        /** Add posts to a campaign (POST /posts/campaigns/{campaignId}/posts) */
+        public JsonNode attach(Map<String, ?> input) {
+            return call("campaigns.attach", input);
+        }
+
+        /** Add posts to a campaign (POST /posts/campaigns/{campaignId}/posts) */
+        public JsonNode attach() {
+            return call("campaigns.attach", Map.of());
+        }
+
+        /** Take posts out of a campaign (POST /posts/campaigns/{campaignId}/posts/remove) */
+        public JsonNode detach(Map<String, ?> input) {
+            return call("campaigns.detach", input);
+        }
+
+        /** Take posts out of a campaign (POST /posts/campaigns/{campaignId}/posts/remove) */
+        public JsonNode detach() {
+            return call("campaigns.detach", Map.of());
+        }
+
+        /** Campaigns of some posts (GET /posts/campaigns/by-post) */
+        public JsonNode forPosts(Map<String, ?> input) {
+            return call("campaigns.forPosts", input);
+        }
+
+        /** Campaigns of some posts (GET /posts/campaigns/by-post) */
+        public JsonNode forPosts() {
+            return call("campaigns.forPosts", Map.of());
+        }
+
+        /** Get a campaign with its numbers (GET /posts/campaigns/{id}) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("campaigns.get", input);
+        }
+
+        /** Get a campaign with its numbers (GET /posts/campaigns/{id}) */
+        public JsonNode get() {
+            return call("campaigns.get", Map.of());
+        }
+
+        /** Write a campaign's summary with AI (POST /posts/campaigns/{id}/insights) */
+        public JsonNode insights(Map<String, ?> input) {
+            return call("campaigns.insights", input);
+        }
+
+        /** Write a campaign's summary with AI (POST /posts/campaigns/{id}/insights) */
+        public JsonNode insights() {
+            return call("campaigns.insights", Map.of());
+        }
+
+        /** List campaigns (GET /posts/campaigns) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("campaigns.list", input);
+        }
+
+        /** List campaigns (GET /posts/campaigns) */
+        public JsonNode list() {
+            return call("campaigns.list", Map.of());
+        }
+
+        /** Delete a campaign (DELETE /posts/campaigns/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("campaigns.remove", input);
+        }
+
+        /** Delete a campaign (DELETE /posts/campaigns/{id}) */
+        public JsonNode remove() {
+            return call("campaigns.remove", Map.of());
+        }
+
+        /** Create or update a campaign (POST /posts/campaigns) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("campaigns.save", input);
+        }
+
+        /** Create or update a campaign (POST /posts/campaigns) */
+        public JsonNode save() {
+            return call("campaigns.save", Map.of());
+        }
+
+        /** Make a public link to a campaign (POST /posts/campaigns/{id}/share) */
+        public JsonNode share(Map<String, ?> input) {
+            return call("campaigns.share", input);
+        }
+
+        /** Make a public link to a campaign (POST /posts/campaigns/{id}/share) */
+        public JsonNode share() {
+            return call("campaigns.share", Map.of());
+        }
+
+        /** Withdraw a campaign's public link (DELETE /posts/campaigns/{id}/share) */
+        public JsonNode unshare(Map<String, ?> input) {
+            return call("campaigns.unshare", input);
+        }
+
+        /** Withdraw a campaign's public link (DELETE /posts/campaigns/{id}/share) */
+        public JsonNode unshare() {
+            return call("campaigns.unshare", Map.of());
+        }
+    }
+
+    /** Operations of `channelMove`. */
+    public final class ChannelMove {
+        /** Move channels, with their logins and history, to another workspace you manage (POST /channels/move) */
+        public JsonNode move(Map<String, ?> input) {
+            return call("channelMove.move", input);
+        }
+
+        /** Move channels, with their logins and history, to another workspace you manage (POST /channels/move) */
+        public JsonNode move() {
+            return call("channelMove.move", Map.of());
+        }
+
+        /** The workspaces these channels can move to, and the channels that go with them (POST /channels/move/options) */
+        public JsonNode options(Map<String, ?> input) {
+            return call("channelMove.options", input);
+        }
+
+        /** The workspaces these channels can move to, and the channels that go with them (POST /channels/move/options) */
+        public JsonNode options() {
+            return call("channelMove.options", Map.of());
+        }
+
+        /** Create a workspace you administer, to move channels into (POST /channels/move/workspace) */
+        public JsonNode workspace(Map<String, ?> input) {
+            return call("channelMove.workspace", input);
+        }
+
+        /** Create a workspace you administer, to move channels into (POST /channels/move/workspace) */
+        public JsonNode workspace() {
+            return call("channelMove.workspace", Map.of());
         }
     }
 
@@ -971,14 +2662,24 @@ public abstract class Api {
             return call("channels.enable", Map.of());
         }
 
-        /** List the choices of a live settings field (GET /channels/{channelId}/options) */
+        /** List the choices of the live settings fields (GET /channels/{channelId}/options) */
         public JsonNode fieldOptions(Map<String, ?> input) {
             return call("channels.fieldOptions", input);
         }
 
-        /** List the choices of a live settings field (GET /channels/{channelId}/options) */
+        /** List the choices of the live settings fields (GET /channels/{channelId}/options) */
         public JsonNode fieldOptions() {
             return call("channels.fieldOptions", Map.of());
+        }
+
+        /** List the choices of a live settings field, the form's values in the body (POST /channels/{channelId}/options) */
+        public JsonNode fieldOptionsQuery(Map<String, ?> input) {
+            return call("channels.fieldOptionsQuery", input);
+        }
+
+        /** List the choices of a live settings field, the form's values in the body (POST /channels/{channelId}/options) */
+        public JsonNode fieldOptionsQuery() {
+            return call("channels.fieldOptionsQuery", Map.of());
         }
 
         /** Get one channel with its platform's rules (GET /channels/{id}) */
@@ -1031,12 +2732,12 @@ public abstract class Api {
             return call("channels.remove", Map.of());
         }
 
-        /** Give a channel a display name of your own (PATCH /channels/{id}) */
+        /** Rename a channel or set the post settings its posts start with (PATCH /channels/{id}) */
         public JsonNode rename(Map<String, ?> input) {
             return call("channels.rename", input);
         }
 
-        /** Give a channel a display name of your own (PATCH /channels/{id}) */
+        /** Rename a channel or set the post settings its posts start with (PATCH /channels/{id}) */
         public JsonNode rename() {
             return call("channels.rename", Map.of());
         }
@@ -1049,6 +2750,16 @@ public abstract class Api {
         /** Save a channel's own preferences (PUT /channels/{id}/preferences) */
         public JsonNode setPreferences() {
             return call("channels.setPreferences", Map.of());
+        }
+
+        /** Make a channel private to the caller, or release it (PUT /channels/{id}/private) */
+        public JsonNode setPrivate(Map<String, ?> input) {
+            return call("channels.setPrivate", input);
+        }
+
+        /** Make a channel private to the caller, or release it (PUT /channels/{id}/private) */
+        public JsonNode setPrivate() {
+            return call("channels.setPrivate", Map.of());
         }
 
         /** Replace the credentials of a channel that connects with fields (PUT /channels/{id}/credentials) */
@@ -1064,6 +2775,16 @@ public abstract class Api {
 
     /** Operations of `clients`. */
     public final class Clients {
+        /** Move channels and posts to a client, or to none with `clientId: null` (POST /clients/assign) */
+        public JsonNode assign(Map<String, ?> input) {
+            return call("clients.assign", input);
+        }
+
+        /** Move channels and posts to a client, or to none with `clientId: null` (POST /clients/assign) */
+        public JsonNode assign() {
+            return call("clients.assign", Map.of());
+        }
+
         /** List clients (GET /clients) */
         public JsonNode list(Map<String, ?> input) {
             return call("clients.list", input);
@@ -1072,6 +2793,46 @@ public abstract class Api {
         /** List clients (GET /clients) */
         public JsonNode list() {
             return call("clients.list", Map.of());
+        }
+
+        /** List members limited to some clients (GET /clients/members) */
+        public JsonNode membersList(Map<String, ?> input) {
+            return call("clients.members.list", input);
+        }
+
+        /** List members limited to some clients (GET /clients/members) */
+        public JsonNode membersList() {
+            return call("clients.members.list", Map.of());
+        }
+
+        /** Limit a member to some clients (PUT /clients/members/{userId}) */
+        public JsonNode membersSet(Map<String, ?> input) {
+            return call("clients.members.set", input);
+        }
+
+        /** Limit a member to some clients (PUT /clients/members/{userId}) */
+        public JsonNode membersSet() {
+            return call("clients.members.set", Map.of());
+        }
+
+        /** Delete a client; its channels and posts stay, without a client (DELETE /clients/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("clients.remove", input);
+        }
+
+        /** Delete a client; its channels and posts stay, without a client (DELETE /clients/{id}) */
+        public JsonNode remove() {
+            return call("clients.remove", Map.of());
+        }
+
+        /** Create a client, or rename one with `id` (POST /clients) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("clients.save", input);
+        }
+
+        /** Create a client, or rename one with `id` (POST /clients) */
+        public JsonNode save() {
+            return call("clients.save", Map.of());
         }
     }
 
@@ -1160,6 +2921,16 @@ public abstract class Api {
             return call("competitors.add", Map.of());
         }
 
+        /** One competitor in detail (GET /competitors/{id}) */
+        public JsonNode detail(Map<String, ?> input) {
+            return call("competitors.detail", input);
+        }
+
+        /** One competitor in detail (GET /competitors/{id}) */
+        public JsonNode detail() {
+            return call("competitors.detail", Map.of());
+        }
+
         /** List the followed competitors with their numbers (GET /competitors) */
         public JsonNode list(Map<String, ?> input) {
             return call("competitors.list", input);
@@ -1169,10 +2940,176 @@ public abstract class Api {
         public JsonNode list() {
             return call("competitors.list", Map.of());
         }
+
+        /** List networks whose accounts can be followed (GET /competitors/networks) */
+        public JsonNode networks(Map<String, ?> input) {
+            return call("competitors.networks", input);
+        }
+
+        /** List networks whose accounts can be followed (GET /competitors/networks) */
+        public JsonNode networks() {
+            return call("competitors.networks", Map.of());
+        }
+
+        /** Read a competitor's numbers now (POST /competitors/{id}/refresh) */
+        public JsonNode refresh(Map<String, ?> input) {
+            return call("competitors.refresh", input);
+        }
+
+        /** Read a competitor's numbers now (POST /competitors/{id}/refresh) */
+        public JsonNode refresh() {
+            return call("competitors.refresh", Map.of());
+        }
+
+        /** Stop following a competitor (DELETE /competitors/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("competitors.remove", input);
+        }
+
+        /** Stop following a competitor (DELETE /competitors/{id}) */
+        public JsonNode remove() {
+            return call("competitors.remove", Map.of());
+        }
+
+        /** Star or unstar a competitor (POST /competitors/{id}/star) */
+        public JsonNode star(Map<String, ?> input) {
+            return call("competitors.star", input);
+        }
+
+        /** Star or unstar a competitor (POST /competitors/{id}/star) */
+        public JsonNode star() {
+            return call("competitors.star", Map.of());
+        }
+    }
+
+    /** Operations of `compose`. */
+    public final class Compose {
+        /** Get a public page's link card (GET /posts/link-card) */
+        public JsonNode linkCard(Map<String, ?> input) {
+            return call("compose.linkCard", input);
+        }
+
+        /** Get a public page's link card (GET /posts/link-card) */
+        public JsonNode linkCard() {
+            return call("compose.linkCard", Map.of());
+        }
+
+        /** Check attached media against each channel (POST /posts/media-problems) */
+        public JsonNode mediaProblems(Map<String, ?> input) {
+            return call("compose.mediaProblems", input);
+        }
+
+        /** Check attached media against each channel (POST /posts/media-problems) */
+        public JsonNode mediaProblems() {
+            return call("compose.mediaProblems", Map.of());
+        }
+
+        /** Spread a scheduled post over its channels (POST /posts/{postId}/stagger) */
+        public JsonNode stagger(Map<String, ?> input) {
+            return call("compose.stagger", input);
+        }
+
+        /** Spread a scheduled post over its channels (POST /posts/{postId}/stagger) */
+        public JsonNode stagger() {
+            return call("compose.stagger", Map.of());
+        }
+    }
+
+    /** Operations of `composePrefs`. */
+    public final class ComposePrefs {
+        /** List each channel's default post settings (GET /publishing/channel-defaults) */
+        public JsonNode channelDefaults(Map<String, ?> input) {
+            return call("composePrefs.channelDefaults", input);
+        }
+
+        /** List each channel's default post settings (GET /publishing/channel-defaults) */
+        public JsonNode channelDefaults() {
+            return call("composePrefs.channelDefaults", Map.of());
+        }
+
+        /** List saved closing posts (GET /publishing/finishers) */
+        public JsonNode finishers(Map<String, ?> input) {
+            return call("composePrefs.finishers", input);
+        }
+
+        /** List saved closing posts (GET /publishing/finishers) */
+        public JsonNode finishers() {
+            return call("composePrefs.finishers", Map.of());
+        }
+
+        /** Get the caller's composer preferences (GET /publishing/compose-preferences) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("composePrefs.get", input);
+        }
+
+        /** Get the caller's composer preferences (GET /publishing/compose-preferences) */
+        public JsonNode get() {
+            return call("composePrefs.get", Map.of());
+        }
+
+        /** Delete a closing post (DELETE /publishing/finishers/{id}) */
+        public JsonNode removeFinisher(Map<String, ?> input) {
+            return call("composePrefs.removeFinisher", input);
+        }
+
+        /** Delete a closing post (DELETE /publishing/finishers/{id}) */
+        public JsonNode removeFinisher() {
+            return call("composePrefs.removeFinisher", Map.of());
+        }
+
+        /** Replace a channel's default post settings (PUT /publishing/channel-defaults/{channelId}) */
+        public JsonNode saveChannelDefault(Map<String, ?> input) {
+            return call("composePrefs.saveChannelDefault", input);
+        }
+
+        /** Replace a channel's default post settings (PUT /publishing/channel-defaults/{channelId}) */
+        public JsonNode saveChannelDefault() {
+            return call("composePrefs.saveChannelDefault", Map.of());
+        }
+
+        /** Create or update a closing post (POST /publishing/finishers) */
+        public JsonNode saveFinisher(Map<String, ?> input) {
+            return call("composePrefs.saveFinisher", input);
+        }
+
+        /** Create or update a closing post (POST /publishing/finishers) */
+        public JsonNode saveFinisher() {
+            return call("composePrefs.saveFinisher", Map.of());
+        }
+
+        /** Change the caller's composer preferences (PATCH /publishing/compose-preferences) */
+        public JsonNode set(Map<String, ?> input) {
+            return call("composePrefs.set", input);
+        }
+
+        /** Change the caller's composer preferences (PATCH /publishing/compose-preferences) */
+        public JsonNode set() {
+            return call("composePrefs.set", Map.of());
+        }
+
+        /** Set how long publish-now waits so it can be undone (PUT /settings/undo-window) */
+        public JsonNode setUndo(Map<String, ?> input) {
+            return call("composePrefs.setUndo", input);
+        }
+
+        /** Set how long publish-now waits so it can be undone (PUT /settings/undo-window) */
+        public JsonNode setUndo() {
+            return call("composePrefs.setUndo", Map.of());
+        }
     }
 
     /** Operations of `connections`. */
     public final class Connections {
+        /** The workspace's own app for a platform (GET /channels/own-app/{provider}) */
+        public JsonNode client(Map<String, ?> input) {
+            return call("connections.client", input);
+        }
+
+        /** The workspace's own app for a platform (GET /channels/own-app/{provider}) */
+        public JsonNode client() {
+            return call("connections.client", Map.of());
+        }
+
         /** Finish an OAuth connection after the sign-in (POST /channels/oauth/complete) */
         public JsonNode complete(Map<String, ?> input) {
             return call("connections.complete", input);
@@ -1183,14 +3120,24 @@ public abstract class Api {
             return call("connections.complete", Map.of());
         }
 
-        /** Create a one-hour link that lets someone without an account connect a channel (POST /channels/invites) */
+        /** Create a link that lets someone without an account connect a channel (POST /channels/invites) */
         public JsonNode inviteLinkCreate(Map<String, ?> input) {
             return call("connections.inviteLink.create", input);
         }
 
-        /** Create a one-hour link that lets someone without an account connect a channel (POST /channels/invites) */
+        /** Create a link that lets someone without an account connect a channel (POST /channels/invites) */
         public JsonNode inviteLinkCreate() {
             return call("connections.inviteLink.create", Map.of());
+        }
+
+        /** Whether a connect link was used, and the channels it connected (GET /channels/invites/{id}) */
+        public JsonNode inviteLinkGet(Map<String, ?> input) {
+            return call("connections.inviteLink.get", input);
+        }
+
+        /** Whether a connect link was used, and the channels it connected (GET /channels/invites/{id}) */
+        public JsonNode inviteLinkGet() {
+            return call("connections.inviteLink.get", Map.of());
         }
 
         /** List the connect links that still work (GET /channels/invites) */
@@ -1223,6 +3170,16 @@ public abstract class Api {
             return call("connections.reconnect", Map.of());
         }
 
+        /** Use the workspace's own app for a platform (PUT /channels/own-app/{provider}) */
+        public JsonNode setClient(Map<String, ?> input) {
+            return call("connections.setClient", input);
+        }
+
+        /** Use the workspace's own app for a platform (PUT /channels/own-app/{provider}) */
+        public JsonNode setClient() {
+            return call("connections.setClient", Map.of());
+        }
+
         /** Get the sign-in URL that connects a channel on an OAuth platform (POST /channels/oauth/start) */
         public JsonNode start(Map<String, ?> input) {
             return call("connections.start", input);
@@ -1244,8 +3201,211 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `contacts`. */
+    public final class Contacts {
+        /** Add a note to a contact (POST /inbox/contacts/{id}/notes) */
+        public JsonNode addNote(Map<String, ?> input) {
+            return call("contacts.addNote", input);
+        }
+
+        /** Add a note to a contact (POST /inbox/contacts/{id}/notes) */
+        public JsonNode addNote() {
+            return call("contacts.addNote", Map.of());
+        }
+
+        /** Contacts as CSV (GET /inbox/contacts/csv) */
+        public JsonNode exportCsv(Map<String, ?> input) {
+            return call("contacts.exportCsv", input);
+        }
+
+        /** Contacts as CSV (GET /inbox/contacts/csv) */
+        public JsonNode exportCsv() {
+            return call("contacts.exportCsv", Map.of());
+        }
+
+        /** One contact's profile (GET /inbox/contacts/{id}) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("contacts.get", input);
+        }
+
+        /** One contact's profile (GET /inbox/contacts/{id}) */
+        public JsonNode get() {
+            return call("contacts.get", Map.of());
+        }
+
+        /** List contacts (GET /inbox/contacts) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("contacts.list", input);
+        }
+
+        /** List contacts (GET /inbox/contacts) */
+        public JsonNode list() {
+            return call("contacts.list", Map.of());
+        }
+
+        /** Create a contact list (POST /inbox/contact-lists) */
+        public JsonNode listsCreate(Map<String, ?> input) {
+            return call("contacts.lists.create", input);
+        }
+
+        /** Create a contact list (POST /inbox/contact-lists) */
+        public JsonNode listsCreate() {
+            return call("contacts.lists.create", Map.of());
+        }
+
+        /** List contact lists (GET /inbox/contact-lists) */
+        public JsonNode listsList(Map<String, ?> input) {
+            return call("contacts.lists.list", input);
+        }
+
+        /** List contact lists (GET /inbox/contact-lists) */
+        public JsonNode listsList() {
+            return call("contacts.lists.list", Map.of());
+        }
+
+        /** Add contacts to a hand-made list, or take them off (POST /inbox/contact-lists/{id}/members) */
+        public JsonNode listsMembers(Map<String, ?> input) {
+            return call("contacts.lists.members", input);
+        }
+
+        /** Add contacts to a hand-made list, or take them off (POST /inbox/contact-lists/{id}/members) */
+        public JsonNode listsMembers() {
+            return call("contacts.lists.members", Map.of());
+        }
+
+        /** Refill a list that fills itself (POST /inbox/contact-lists/{id}/rebuild) */
+        public JsonNode listsRebuild(Map<String, ?> input) {
+            return call("contacts.lists.rebuild", input);
+        }
+
+        /** Refill a list that fills itself (POST /inbox/contact-lists/{id}/rebuild) */
+        public JsonNode listsRebuild() {
+            return call("contacts.lists.rebuild", Map.of());
+        }
+
+        /** Delete a contact list (DELETE /inbox/contact-lists/{id}) */
+        public JsonNode listsRemove(Map<String, ?> input) {
+            return call("contacts.lists.remove", input);
+        }
+
+        /** Delete a contact list (DELETE /inbox/contact-lists/{id}) */
+        public JsonNode listsRemove() {
+            return call("contacts.lists.remove", Map.of());
+        }
+
+        /** Merge another contact into this one (POST /inbox/contacts/{id}/merge) */
+        public JsonNode merge(Map<String, ?> input) {
+            return call("contacts.merge", input);
+        }
+
+        /** Merge another contact into this one (POST /inbox/contacts/{id}/merge) */
+        public JsonNode merge() {
+            return call("contacts.merge", Map.of());
+        }
+
+        /** How many contacts there are (GET /inbox/contacts/total) */
+        public JsonNode total(Map<String, ?> input) {
+            return call("contacts.total", input);
+        }
+
+        /** How many contacts there are (GET /inbox/contacts/total) */
+        public JsonNode total() {
+            return call("contacts.total", Map.of());
+        }
+
+        /** Change a contact (PATCH /inbox/contacts/{id}) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("contacts.update", input);
+        }
+
+        /** Change a contact (PATCH /inbox/contacts/{id}) */
+        public JsonNode update() {
+            return call("contacts.update", Map.of());
+        }
+    }
+
     /** Operations of `designs`. */
     public final class Designs {
+        /** Write carousels with AI and lay them out (POST /designs/carousel) */
+        public JsonNode carousel(Map<String, ?> input) {
+            return call("designs.carousel", input);
+        }
+
+        /** Write carousels with AI and lay them out (POST /designs/carousel) */
+        public JsonNode carousel() {
+            return call("designs.carousel", Map.of());
+        }
+
+        /** Fill a template with the brand kit and inputs (POST /designs/templates/{templateId}/fill) */
+        public JsonNode fill(Map<String, ?> input) {
+            return call("designs.fill", input);
+        }
+
+        /** Fill a template with the brand kit and inputs (POST /designs/templates/{templateId}/fill) */
+        public JsonNode fill() {
+            return call("designs.fill", Map.of());
+        }
+
+        /** Read a web page as card material (POST /designs/from-link) */
+        public JsonNode fromLink(Map<String, ?> input) {
+            return call("designs.fromLink", input);
+        }
+
+        /** Read a web page as card material (POST /designs/from-link) */
+        public JsonNode fromLink() {
+            return call("designs.fromLink", Map.of());
+        }
+
+        /** Read a post on X, Bluesky or Mastodon as card material (POST /designs/from-post) */
+        public JsonNode fromPost(Map<String, ?> input) {
+            return call("designs.fromPost", input);
+        }
+
+        /** Read a post on X, Bluesky or Mastodon as card material (POST /designs/from-post) */
+        public JsonNode fromPost() {
+            return call("designs.fromPost", Map.of());
+        }
+
+        /** Get one design with its document (GET /designs/{id}) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("designs.get", input);
+        }
+
+        /** Get one design with its document (GET /designs/{id}) */
+        public JsonNode get() {
+            return call("designs.get", Map.of());
+        }
+
+        /** List designs (GET /designs) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("designs.list", input);
+        }
+
+        /** List designs (GET /designs) */
+        public JsonNode list() {
+            return call("designs.list", Map.of());
+        }
+
+        /** Which of these media files no longer exist (GET /designs/missing-media) */
+        public JsonNode missingMedia(Map<String, ?> input) {
+            return call("designs.missingMedia", input);
+        }
+
+        /** Which of these media files no longer exist (GET /designs/missing-media) */
+        public JsonNode missingMedia() {
+            return call("designs.missingMedia", Map.of());
+        }
+
+        /** Delete a design (DELETE /designs/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("designs.remove", input);
+        }
+
+        /** Delete a design (DELETE /designs/{id}) */
+        public JsonNode remove() {
+            return call("designs.remove", Map.of());
+        }
+
         /** Render a template into library images (POST /designs/render) */
         public JsonNode render(Map<String, ?> input) {
             return call("designs.render", input);
@@ -1266,6 +3426,16 @@ public abstract class Api {
             return call("designs.renderStatus", Map.of());
         }
 
+        /** Create or update a design (POST /designs) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("designs.save", input);
+        }
+
+        /** Create or update a design (POST /designs) */
+        public JsonNode save() {
+            return call("designs.save", Map.of());
+        }
+
         /** List design templates (GET /designs/templates) */
         public JsonNode templatesList(Map<String, ?> input) {
             return call("designs.templates.list", input);
@@ -1274,6 +3444,195 @@ public abstract class Api {
         /** List design templates (GET /designs/templates) */
         public JsonNode templatesList() {
             return call("designs.templates.list", Map.of());
+        }
+
+        /** Delete a workspace template (DELETE /designs/templates/{id}) */
+        public JsonNode templatesRemove(Map<String, ?> input) {
+            return call("designs.templates.remove", input);
+        }
+
+        /** Delete a workspace template (DELETE /designs/templates/{id}) */
+        public JsonNode templatesRemove() {
+            return call("designs.templates.remove", Map.of());
+        }
+
+        /** Save a page of a design as a workspace template (POST /designs/templates) */
+        public JsonNode templatesSave(Map<String, ?> input) {
+            return call("designs.templates.save", input);
+        }
+
+        /** Save a page of a design as a workspace template (POST /designs/templates) */
+        public JsonNode templatesSave() {
+            return call("designs.templates.save", Map.of());
+        }
+    }
+
+    /** Operations of `destinations`. */
+    public final class Destinations {
+        /** Add a chat destination (POST /settings/destinations) */
+        public JsonNode create(Map<String, ?> input) {
+            return call("destinations.create", input);
+        }
+
+        /** Add a chat destination (POST /settings/destinations) */
+        public JsonNode create() {
+            return call("destinations.create", Map.of());
+        }
+
+        /** List the kinds of news a destination can take (GET /settings/destinations/kinds) */
+        public JsonNode kinds(Map<String, ?> input) {
+            return call("destinations.kinds", input);
+        }
+
+        /** List the kinds of news a destination can take (GET /settings/destinations/kinds) */
+        public JsonNode kinds() {
+            return call("destinations.kinds", Map.of());
+        }
+
+        /** List chat destinations for notifications (GET /settings/destinations) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("destinations.list", input);
+        }
+
+        /** List chat destinations for notifications (GET /settings/destinations) */
+        public JsonNode list() {
+            return call("destinations.list", Map.of());
+        }
+
+        /** Delete a chat destination (DELETE /settings/destinations/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("destinations.remove", input);
+        }
+
+        /** Delete a chat destination (DELETE /settings/destinations/{id}) */
+        public JsonNode remove() {
+            return call("destinations.remove", Map.of());
+        }
+
+        /** Send a test message to a chat destination (POST /settings/destinations/test) */
+        public JsonNode test(Map<String, ?> input) {
+            return call("destinations.test", input);
+        }
+
+        /** Send a test message to a chat destination (POST /settings/destinations/test) */
+        public JsonNode test() {
+            return call("destinations.test", Map.of());
+        }
+
+        /** Rename a chat destination, change its kinds or switch it (PATCH /settings/destinations/{id}) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("destinations.update", input);
+        }
+
+        /** Rename a chat destination, change its kinds or switch it (PATCH /settings/destinations/{id}) */
+        public JsonNode update() {
+            return call("destinations.update", Map.of());
+        }
+    }
+
+    /** Operations of `developers`. */
+    public final class Developers {
+        /** API facts: base URL, scopes and app events (GET /settings/developers) */
+        public JsonNode info(Map<String, ?> input) {
+            return call("developers.info", input);
+        }
+
+        /** API facts: base URL, scopes and app events (GET /settings/developers) */
+        public JsonNode info() {
+            return call("developers.info", Map.of());
+        }
+    }
+
+    /** Operations of `drips`. */
+    public final class Drips {
+        /** Schedule a drip run's posts (POST /publishing/drips/runs/{id}/approve) */
+        public JsonNode approve(Map<String, ?> input) {
+            return call("drips.approve", input);
+        }
+
+        /** Schedule a drip run's posts (POST /publishing/drips/runs/{id}/approve) */
+        public JsonNode approve() {
+            return call("drips.approve", Map.of());
+        }
+
+        /** Discard a drip run (POST /publishing/drips/runs/{id}/discard) */
+        public JsonNode discard(Map<String, ?> input) {
+            return call("drips.discard", input);
+        }
+
+        /** Discard a drip run (POST /publishing/drips/runs/{id}/discard) */
+        public JsonNode discard() {
+            return call("drips.discard", Map.of());
+        }
+
+        /** Edit a drip run in review (PUT /publishing/drips/runs/{id}) */
+        public JsonNode editRun(Map<String, ?> input) {
+            return call("drips.editRun", input);
+        }
+
+        /** Edit a drip run in review (PUT /publishing/drips/runs/{id}) */
+        public JsonNode editRun() {
+            return call("drips.editRun", Map.of());
+        }
+
+        /** Delete a drip template (DELETE /publishing/drips/templates/{id}) */
+        public JsonNode removeTemplate(Map<String, ?> input) {
+            return call("drips.removeTemplate", input);
+        }
+
+        /** Delete a drip template (DELETE /publishing/drips/templates/{id}) */
+        public JsonNode removeTemplate() {
+            return call("drips.removeTemplate", Map.of());
+        }
+
+        /** List drip runs (GET /publishing/drips/runs) */
+        public JsonNode runs(Map<String, ?> input) {
+            return call("drips.runs", input);
+        }
+
+        /** List drip runs (GET /publishing/drips/runs) */
+        public JsonNode runs() {
+            return call("drips.runs", Map.of());
+        }
+
+        /** Create or update a drip template (POST /publishing/drips/templates) */
+        public JsonNode saveTemplate(Map<String, ?> input) {
+            return call("drips.saveTemplate", input);
+        }
+
+        /** Create or update a drip template (POST /publishing/drips/templates) */
+        public JsonNode saveTemplate() {
+            return call("drips.saveTemplate", Map.of());
+        }
+
+        /** Preview the dates a drip template gives (POST /publishing/drips/shape) */
+        public JsonNode shape(Map<String, ?> input) {
+            return call("drips.shape", input);
+        }
+
+        /** Preview the dates a drip template gives (POST /publishing/drips/shape) */
+        public JsonNode shape() {
+            return call("drips.shape", Map.of());
+        }
+
+        /** Start a drip from a page (POST /publishing/drips/runs) */
+        public JsonNode start(Map<String, ?> input) {
+            return call("drips.start", input);
+        }
+
+        /** Start a drip from a page (POST /publishing/drips/runs) */
+        public JsonNode start() {
+            return call("drips.start", Map.of());
+        }
+
+        /** List drip templates (GET /publishing/drips/templates) */
+        public JsonNode templates(Map<String, ?> input) {
+            return call("drips.templates", input);
+        }
+
+        /** List drip templates (GET /publishing/drips/templates) */
+        public JsonNode templates() {
+            return call("drips.templates", Map.of());
         }
     }
 
@@ -1440,6 +3799,99 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `evergreen`. */
+    public final class Evergreen {
+        /** List which channels fill empty slots from the pool (GET /publishing/evergreen/fills) */
+        public JsonNode fills(Map<String, ?> input) {
+            return call("evergreen.fills", input);
+        }
+
+        /** List which channels fill empty slots from the pool (GET /publishing/evergreen/fills) */
+        public JsonNode fills() {
+            return call("evergreen.fills", Map.of());
+        }
+
+        /** List the evergreen pool (GET /publishing/evergreen) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("evergreen.list", input);
+        }
+
+        /** List the evergreen pool (GET /publishing/evergreen) */
+        public JsonNode list() {
+            return call("evergreen.list", Map.of());
+        }
+
+        /** Mark a post evergreen (PUT /publishing/evergreen/{postId}) */
+        public JsonNode mark(Map<String, ?> input) {
+            return call("evergreen.mark", input);
+        }
+
+        /** Mark a post evergreen (PUT /publishing/evergreen/{postId}) */
+        public JsonNode mark() {
+            return call("evergreen.mark", Map.of());
+        }
+
+        /** Suggest the evergreen post for a slot (GET /publishing/evergreen/proposal) */
+        public JsonNode propose(Map<String, ?> input) {
+            return call("evergreen.propose", input);
+        }
+
+        /** Suggest the evergreen post for a slot (GET /publishing/evergreen/proposal) */
+        public JsonNode propose() {
+            return call("evergreen.propose", Map.of());
+        }
+
+        /** Schedule a fresh copy of an evergreen post (POST /publishing/evergreen/{postId}/recycle) */
+        public JsonNode recycle(Map<String, ?> input) {
+            return call("evergreen.recycle", input);
+        }
+
+        /** Schedule a fresh copy of an evergreen post (POST /publishing/evergreen/{postId}/recycle) */
+        public JsonNode recycle() {
+            return call("evergreen.recycle", Map.of());
+        }
+
+        /** Turn evergreen slot filling on or off for a channel (PUT /publishing/evergreen/fills/{channelId}) */
+        public JsonNode setFill(Map<String, ?> input) {
+            return call("evergreen.setFill", input);
+        }
+
+        /** Turn evergreen slot filling on or off for a channel (PUT /publishing/evergreen/fills/{channelId}) */
+        public JsonNode setFill() {
+            return call("evergreen.setFill", Map.of());
+        }
+
+        /** Take a post out of the evergreen pool (DELETE /publishing/evergreen/{postId}) */
+        public JsonNode unmark(Map<String, ?> input) {
+            return call("evergreen.unmark", input);
+        }
+
+        /** Take a post out of the evergreen pool (DELETE /publishing/evergreen/{postId}) */
+        public JsonNode unmark() {
+            return call("evergreen.unmark", Map.of());
+        }
+
+        /** What will probably go out between two dates (GET /publishing/upcoming) */
+        public JsonNode upcoming(Map<String, ?> input) {
+            return call("evergreen.upcoming", input);
+        }
+
+        /** What will probably go out between two dates (GET /publishing/upcoming) */
+        public JsonNode upcoming() {
+            return call("evergreen.upcoming", Map.of());
+        }
+
+        /** Change one evergreen post's limits (PATCH /publishing/evergreen/{postId}) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("evergreen.update", input);
+        }
+
+        /** Change one evergreen post's limits (PATCH /publishing/evergreen/{postId}) */
+        public JsonNode update() {
+            return call("evergreen.update", Map.of());
+        }
+    }
+
     /** Operations of `feeds`. */
     public final class Feeds {
         /** List the articles a feed has listed (GET /feeds/{id}/articles) */
@@ -1450,6 +3902,36 @@ public abstract class Api {
         /** List the articles a feed has listed (GET /feeds/{id}/articles) */
         public JsonNode articles() {
             return call("feeds.articles", Map.of());
+        }
+
+        /** Post a feed's newest items now (POST /feeds/{id}/backlog) */
+        public JsonNode backlog(Map<String, ?> input) {
+            return call("feeds.backlog", input);
+        }
+
+        /** Post a feed's newest items now (POST /feeds/{id}/backlog) */
+        public JsonNode backlog() {
+            return call("feeds.backlog", Map.of());
+        }
+
+        /** Find the feeds a site announces (GET /feeds/discover) */
+        public JsonNode discover(Map<String, ?> input) {
+            return call("feeds.discover", input);
+        }
+
+        /** Find the feeds a site announces (GET /feeds/discover) */
+        public JsonNode discover() {
+            return call("feeds.discover", Map.of());
+        }
+
+        /** Create feeds from an OPML file (POST /feeds/opml) */
+        public JsonNode importOpml(Map<String, ?> input) {
+            return call("feeds.importOpml", input);
+        }
+
+        /** Create feeds from an OPML file (POST /feeds/opml) */
+        public JsonNode importOpml() {
+            return call("feeds.importOpml", Map.of());
         }
 
         /** List feeds (GET /feeds) */
@@ -1482,6 +3964,16 @@ public abstract class Api {
             return call("feeds.remove", Map.of());
         }
 
+        /** Forget articles a feed listed (POST /feeds/{id}/articles/remove) */
+        public JsonNode removeArticles(Map<String, ?> input) {
+            return call("feeds.removeArticles", input);
+        }
+
+        /** Forget articles a feed listed (POST /feeds/{id}/articles/remove) */
+        public JsonNode removeArticles() {
+            return call("feeds.removeArticles", Map.of());
+        }
+
         /** Create or update a feed that turns new items into posts (POST /feeds) */
         public JsonNode save(Map<String, ?> input) {
             return call("feeds.save", input);
@@ -1492,6 +3984,16 @@ public abstract class Api {
             return call("feeds.save", Map.of());
         }
 
+        /** Turn picked articles into posts or list items (POST /feeds/{id}/articles/schedule) */
+        public JsonNode scheduleArticles(Map<String, ?> input) {
+            return call("feeds.scheduleArticles", input);
+        }
+
+        /** Turn picked articles into posts or list items (POST /feeds/{id}/articles/schedule) */
+        public JsonNode scheduleArticles() {
+            return call("feeds.scheduleArticles", Map.of());
+        }
+
         /** Read a feed now (POST /feeds/{id}/sync) */
         public JsonNode sync(Map<String, ?> input) {
             return call("feeds.sync", input);
@@ -1500,6 +4002,108 @@ public abstract class Api {
         /** Read a feed now (POST /feeds/{id}/sync) */
         public JsonNode sync() {
             return call("feeds.sync", Map.of());
+        }
+    }
+
+    /** Operations of `flags`. */
+    public final class Flags {
+        /** Get the feature flags on for this workspace (GET /me/flags) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("flags.get", input);
+        }
+
+        /** Get the feature flags on for this workspace (GET /me/flags) */
+        public JsonNode get() {
+            return call("flags.get", Map.of());
+        }
+    }
+
+    /** Operations of `ga`. */
+    public final class Ga {
+        /** Disconnect Google Analytics (DELETE /settings/google-analytics) */
+        public JsonNode disconnect(Map<String, ?> input) {
+            return call("ga.disconnect", input);
+        }
+
+        /** Disconnect Google Analytics (DELETE /settings/google-analytics) */
+        public JsonNode disconnect() {
+            return call("ga.disconnect", Map.of());
+        }
+
+        /** List the Google Analytics properties the connected account can read (GET /settings/google-analytics/properties) */
+        public JsonNode properties(Map<String, ?> input) {
+            return call("ga.properties", input);
+        }
+
+        /** List the Google Analytics properties the connected account can read (GET /settings/google-analytics/properties) */
+        public JsonNode properties() {
+            return call("ga.properties", Map.of());
+        }
+
+        /** Pick the Google Analytics property reports read (PUT /settings/google-analytics/property) */
+        public JsonNode select(Map<String, ?> input) {
+            return call("ga.select", input);
+        }
+
+        /** Pick the Google Analytics property reports read (PUT /settings/google-analytics/property) */
+        public JsonNode select() {
+            return call("ga.select", Map.of());
+        }
+
+        /** Whether Google Analytics is connected, and to which property (GET /analytics/google-analytics) */
+        public JsonNode status(Map<String, ?> input) {
+            return call("ga.status", input);
+        }
+
+        /** Whether Google Analytics is connected, and to which property (GET /analytics/google-analytics) */
+        public JsonNode status() {
+            return call("ga.status", Map.of());
+        }
+    }
+
+    /** Operations of `handoff`. */
+    public final class Handoff {
+        /** List Reminder channels and who is asked to post (GET /channels/reminders) */
+        public JsonNode channels(Map<String, ?> input) {
+            return call("handoff.channels", input);
+        }
+
+        /** List Reminder channels and who is asked to post (GET /channels/reminders) */
+        public JsonNode channels() {
+            return call("handoff.channels", Map.of());
+        }
+
+        /** Set who is asked to post for a Reminder channel (PUT /channels/reminders/{channelId}) */
+        public JsonNode setRecipients(Map<String, ?> input) {
+            return call("handoff.setRecipients", input);
+        }
+
+        /** Set who is asked to post for a Reminder channel (PUT /channels/reminders/{channelId}) */
+        public JsonNode setRecipients() {
+            return call("handoff.setRecipients", Map.of());
+        }
+
+        /** Where a post's Reminder hand-offs stand (GET /posts/{postId}/reminders) */
+        public JsonNode status(Map<String, ?> input) {
+            return call("handoff.status", input);
+        }
+
+        /** Where a post's Reminder hand-offs stand (GET /posts/{postId}/reminders) */
+        public JsonNode status() {
+            return call("handoff.status", Map.of());
+        }
+    }
+
+    /** Operations of `home`. */
+    public final class Home {
+        /** Count the workspace's members and open invitations (GET /members/count) */
+        public JsonNode team(Map<String, ?> input) {
+            return call("home.team", input);
+        }
+
+        /** Count the workspace's members and open invitations (GET /members/count) */
+        public JsonNode team() {
+            return call("home.team", Map.of());
         }
     }
 
@@ -1515,6 +4119,36 @@ public abstract class Api {
             return call("ideas.create", Map.of());
         }
 
+        /** Delete an idea group (DELETE /ideas/groups/{id}) */
+        public JsonNode groupRemove(Map<String, ?> input) {
+            return call("ideas.groupRemove", input);
+        }
+
+        /** Delete an idea group (DELETE /ideas/groups/{id}) */
+        public JsonNode groupRemove() {
+            return call("ideas.groupRemove", Map.of());
+        }
+
+        /** Create or rename an idea group (POST /ideas/groups) */
+        public JsonNode groupSave(Map<String, ?> input) {
+            return call("ideas.groupSave", input);
+        }
+
+        /** Create or rename an idea group (POST /ideas/groups) */
+        public JsonNode groupSave() {
+            return call("ideas.groupSave", Map.of());
+        }
+
+        /** List idea groups (GET /ideas/groups) */
+        public JsonNode groups(Map<String, ?> input) {
+            return call("ideas.groups", input);
+        }
+
+        /** List idea groups (GET /ideas/groups) */
+        public JsonNode groups() {
+            return call("ideas.groups", Map.of());
+        }
+
         /** List the ideas library (GET /ideas) */
         public JsonNode list(Map<String, ?> input) {
             return call("ideas.list", input);
@@ -1523,6 +4157,36 @@ public abstract class Api {
         /** List the ideas library (GET /ideas) */
         public JsonNode list() {
             return call("ideas.list", Map.of());
+        }
+
+        /** Delete an idea (DELETE /ideas/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("ideas.remove", input);
+        }
+
+        /** Delete an idea (DELETE /ideas/{id}) */
+        public JsonNode remove() {
+            return call("ideas.remove", Map.of());
+        }
+
+        /** Change an idea (PATCH /ideas/{id}) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("ideas.update", input);
+        }
+
+        /** Change an idea (PATCH /ideas/{id}) */
+        public JsonNode update() {
+            return call("ideas.update", Map.of());
+        }
+
+        /** Mark an idea used or unused (POST /ideas/{id}/use) */
+        public JsonNode use(Map<String, ?> input) {
+            return call("ideas.use", input);
+        }
+
+        /** Mark an idea used or unused (POST /ideas/{id}/use) */
+        public JsonNode use() {
+            return call("ideas.use", Map.of());
         }
     }
 
@@ -1548,6 +4212,36 @@ public abstract class Api {
             return call("inbox.assign", Map.of());
         }
 
+        /** Assign many conversations (POST /inbox/assign/batch) */
+        public JsonNode assignMany(Map<String, ?> input) {
+            return call("inbox.assignMany", input);
+        }
+
+        /** Assign many conversations (POST /inbox/assign/batch) */
+        public JsonNode assignMany() {
+            return call("inbox.assignMany", Map.of());
+        }
+
+        /** The channels the inbox reads (GET /inbox/channels) */
+        public JsonNode channels(Map<String, ?> input) {
+            return call("inbox.channels", input);
+        }
+
+        /** The channels the inbox reads (GET /inbox/channels) */
+        public JsonNode channels() {
+            return call("inbox.channels", Map.of());
+        }
+
+        /** Ids of the conversations under one of our posts (GET /inbox/posts/{postId}/ids) */
+        public JsonNode idsUnderPost(Map<String, ?> input) {
+            return call("inbox.idsUnderPost", input);
+        }
+
+        /** Ids of the conversations under one of our posts (GET /inbox/posts/{postId}/ids) */
+        public JsonNode idsUnderPost() {
+            return call("inbox.idsUnderPost", Map.of());
+        }
+
         /** Put a label on conversations, or take it off (POST /inbox/labels/apply) */
         public JsonNode labelMany(Map<String, ?> input) {
             return call("inbox.labelMany", input);
@@ -1566,6 +4260,36 @@ public abstract class Api {
         /** List the inbox labels, with how many conversations each holds (GET /inbox/labels) */
         public JsonNode labelsList() {
             return call("inbox.labels.list", Map.of());
+        }
+
+        /** Delete a label (DELETE /inbox/labels/{id}) */
+        public JsonNode labelsRemove(Map<String, ?> input) {
+            return call("inbox.labels.remove", input);
+        }
+
+        /** Delete a label (DELETE /inbox/labels/{id}) */
+        public JsonNode labelsRemove() {
+            return call("inbox.labels.remove", Map.of());
+        }
+
+        /** Create a label, or with `id` change one (POST /inbox/labels) */
+        public JsonNode labelsSave(Map<String, ?> input) {
+            return call("inbox.labels.save", input);
+        }
+
+        /** Create a label, or with `id` change one (POST /inbox/labels) */
+        public JsonNode labelsSave() {
+            return call("inbox.labels.save", Map.of());
+        }
+
+        /** Conversations labelled since a date, per label (GET /inbox/labels/volume) */
+        public JsonNode labelsVolume(Map<String, ?> input) {
+            return call("inbox.labels.volume", input);
+        }
+
+        /** Conversations labelled since a date, per label (GET /inbox/labels/volume) */
+        public JsonNode labelsVolume() {
+            return call("inbox.labels.volume", Map.of());
         }
 
         /** List inbox conversations, latest activity first (GET /inbox) */
@@ -1588,6 +4312,36 @@ public abstract class Api {
             return call("inbox.moderate", Map.of());
         }
 
+        /** Add an internal note to a conversation (POST /inbox/{conversationId}/notes) */
+        public JsonNode notesAdd(Map<String, ?> input) {
+            return call("inbox.notes.add", input);
+        }
+
+        /** Add an internal note to a conversation (POST /inbox/{conversationId}/notes) */
+        public JsonNode notesAdd() {
+            return call("inbox.notes.add", Map.of());
+        }
+
+        /** Delete an internal note (DELETE /inbox/notes/{id}) */
+        public JsonNode notesRemove(Map<String, ?> input) {
+            return call("inbox.notes.remove", input);
+        }
+
+        /** Delete an internal note (DELETE /inbox/notes/{id}) */
+        public JsonNode notesRemove() {
+            return call("inbox.notes.remove", Map.of());
+        }
+
+        /** Our published posts that have conversations (GET /inbox/posts) */
+        public JsonNode posts(Map<String, ?> input) {
+            return call("inbox.posts", input);
+        }
+
+        /** Our published posts that have conversations (GET /inbox/posts) */
+        public JsonNode posts() {
+            return call("inbox.posts", Map.of());
+        }
+
         /** Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review (POST /inbox/{id}/reply) */
         public JsonNode reply(Map<String, ?> input) {
             return call("inbox.reply", input);
@@ -1608,6 +4362,26 @@ public abstract class Api {
             return call("inbox.reviews", Map.of());
         }
 
+        /** Bookmark or unbookmark conversations (POST /inbox/bookmarks) */
+        public JsonNode saveMany(Map<String, ?> input) {
+            return call("inbox.saveMany", input);
+        }
+
+        /** Bookmark or unbookmark conversations (POST /inbox/bookmarks) */
+        public JsonNode saveMany() {
+            return call("inbox.saveMany", Map.of());
+        }
+
+        /** A saved reply filled for a conversation (GET /inbox/saved-replies/{id}/fill) */
+        public JsonNode savedRepliesFill(Map<String, ?> input) {
+            return call("inbox.savedReplies.fill", input);
+        }
+
+        /** A saved reply filled for a conversation (GET /inbox/saved-replies/{id}/fill) */
+        public JsonNode savedRepliesFill() {
+            return call("inbox.savedReplies.fill", Map.of());
+        }
+
         /** List the workspace's saved replies (GET /inbox/saved-replies) */
         public JsonNode savedRepliesList(Map<String, ?> input) {
             return call("inbox.savedReplies.list", input);
@@ -1618,6 +4392,46 @@ public abstract class Api {
             return call("inbox.savedReplies.list", Map.of());
         }
 
+        /** Delete a saved reply (DELETE /inbox/saved-replies/{id}) */
+        public JsonNode savedRepliesRemove(Map<String, ?> input) {
+            return call("inbox.savedReplies.remove", input);
+        }
+
+        /** Delete a saved reply (DELETE /inbox/saved-replies/{id}) */
+        public JsonNode savedRepliesRemove() {
+            return call("inbox.savedReplies.remove", Map.of());
+        }
+
+        /** Create a saved reply, or with `id` change one (POST /inbox/saved-replies) */
+        public JsonNode savedRepliesSave(Map<String, ?> input) {
+            return call("inbox.savedReplies.save", input);
+        }
+
+        /** Create a saved reply, or with `id` change one (POST /inbox/saved-replies) */
+        public JsonNode savedRepliesSave() {
+            return call("inbox.savedReplies.save", Map.of());
+        }
+
+        /** Open or change a conversation's case (PATCH /inbox/{id}/case) */
+        public JsonNode setCase(Map<String, ?> input) {
+            return call("inbox.setCase", input);
+        }
+
+        /** Open or change a conversation's case (PATCH /inbox/{id}/case) */
+        public JsonNode setCase() {
+            return call("inbox.setCase", Map.of());
+        }
+
+        /** Mark conversations read or unread (POST /inbox/read) */
+        public JsonNode setRead(Map<String, ?> input) {
+            return call("inbox.setRead", input);
+        }
+
+        /** Mark conversations read or unread (POST /inbox/read) */
+        public JsonNode setRead() {
+            return call("inbox.setRead", Map.of());
+        }
+
         /** Mark conversations done, reopen them, or snooze them until a time (POST /inbox/state) */
         public JsonNode setState(Map<String, ?> input) {
             return call("inbox.setState", input);
@@ -1626,6 +4440,26 @@ public abstract class Api {
         /** Mark conversations done, reopen them, or snooze them until a time (POST /inbox/state) */
         public JsonNode setState() {
             return call("inbox.setState", Map.of());
+        }
+
+        /** Mark many conversations done, open or snoozed (POST /inbox/state/batch) */
+        public JsonNode setStateMany(Map<String, ?> input) {
+            return call("inbox.setStateMany", input);
+        }
+
+        /** Mark many conversations done, open or snoozed (POST /inbox/state/batch) */
+        public JsonNode setStateMany() {
+            return call("inbox.setStateMany", Map.of());
+        }
+
+        /** Draft a reply to a conversation with AI (POST /inbox/{id}/draft) */
+        public JsonNode suggest(Map<String, ?> input) {
+            return call("inbox.suggest", input);
+        }
+
+        /** Draft a reply to a conversation with AI (POST /inbox/{id}/draft) */
+        public JsonNode suggest() {
+            return call("inbox.suggest", Map.of());
         }
 
         /** One conversation with its messages (GET /inbox/{id}) */
@@ -1641,6 +4475,126 @@ public abstract class Api {
 
     /** Operations of `inboxIntel`. */
     public final class InboxIntel {
+        /** What the AI answered or handed over on its own (GET /inbox/auto-log) */
+        public JsonNode autoLog(Map<String, ?> input) {
+            return call("inboxIntel.autoLog", input);
+        }
+
+        /** What the AI answered or handed over on its own (GET /inbox/auto-log) */
+        public JsonNode autoLog() {
+            return call("inboxIntel.autoLog", Map.of());
+        }
+
+        /** The inbox's last day in numbers (GET /inbox/briefing) */
+        public JsonNode briefing(Map<String, ?> input) {
+            return call("inboxIntel.briefing", input);
+        }
+
+        /** The inbox's last day in numbers (GET /inbox/briefing) */
+        public JsonNode briefing() {
+            return call("inboxIntel.briefing", Map.of());
+        }
+
+        /** Rework a typed reply with AI (POST /inbox/{id}/draft/edit) */
+        public JsonNode editDraft(Map<String, ?> input) {
+            return call("inboxIntel.editDraft", input);
+        }
+
+        /** Rework a typed reply with AI (POST /inbox/{id}/draft/edit) */
+        public JsonNode editDraft() {
+            return call("inboxIntel.editDraft", Map.of());
+        }
+
+        /** Business hours, per channel (GET /settings/inbox/hours) */
+        public JsonNode hoursList(Map<String, ?> input) {
+            return call("inboxIntel.hours.list", input);
+        }
+
+        /** Business hours, per channel (GET /settings/inbox/hours) */
+        public JsonNode hoursList() {
+            return call("inboxIntel.hours.list", Map.of());
+        }
+
+        /** Remove a channel's business hours (DELETE /settings/inbox/hours/{channelId}) */
+        public JsonNode hoursRemove(Map<String, ?> input) {
+            return call("inboxIntel.hours.remove", input);
+        }
+
+        /** Remove a channel's business hours (DELETE /settings/inbox/hours/{channelId}) */
+        public JsonNode hoursRemove() {
+            return call("inboxIntel.hours.remove", Map.of());
+        }
+
+        /** Set a channel's business hours (PUT /settings/inbox/hours/{channelId}) */
+        public JsonNode hoursSave(Map<String, ?> input) {
+            return call("inboxIntel.hours.save", input);
+        }
+
+        /** Set a channel's business hours (PUT /settings/inbox/hours/{channelId}) */
+        public JsonNode hoursSave() {
+            return call("inboxIntel.hours.save", Map.of());
+        }
+
+        /** What is known about a conversation (GET /inbox/{id}/insights) */
+        public JsonNode insights(Map<String, ?> input) {
+            return call("inboxIntel.insights", input);
+        }
+
+        /** What is known about a conversation (GET /inbox/{id}/insights) */
+        public JsonNode insights() {
+            return call("inboxIntel.insights", Map.of());
+        }
+
+        /** Inbox routing rules, in order (GET /settings/inbox/routing) */
+        public JsonNode routingList(Map<String, ?> input) {
+            return call("inboxIntel.routing.list", input);
+        }
+
+        /** Inbox routing rules, in order (GET /settings/inbox/routing) */
+        public JsonNode routingList() {
+            return call("inboxIntel.routing.list", Map.of());
+        }
+
+        /** Replace the inbox routing rules (PUT /settings/inbox/routing) */
+        public JsonNode routingSave(Map<String, ?> input) {
+            return call("inboxIntel.routing.save", input);
+        }
+
+        /** Replace the inbox routing rules (PUT /settings/inbox/routing) */
+        public JsonNode routingSave() {
+            return call("inboxIntel.routing.save", Map.of());
+        }
+
+        /** Correct the reading of a message (PATCH /inbox/{id}/messages/{messageId}/signal) */
+        public JsonNode setSignal(Map<String, ?> input) {
+            return call("inboxIntel.setSignal", input);
+        }
+
+        /** Correct the reading of a message (PATCH /inbox/{id}/messages/{messageId}/signal) */
+        public JsonNode setSignal() {
+            return call("inboxIntel.setSignal", Map.of());
+        }
+
+        /** The inbox's settings (GET /settings/inbox) */
+        public JsonNode settingsGet(Map<String, ?> input) {
+            return call("inboxIntel.settings.get", input);
+        }
+
+        /** The inbox's settings (GET /settings/inbox) */
+        public JsonNode settingsGet() {
+            return call("inboxIntel.settings.get", Map.of());
+        }
+
+        /** Change the inbox's settings (PUT /settings/inbox) */
+        public JsonNode settingsSave(Map<String, ?> input) {
+            return call("inboxIntel.settings.save", input);
+        }
+
+        /** Change the inbox's settings (PUT /settings/inbox) */
+        public JsonNode settingsSave() {
+            return call("inboxIntel.settings.save", Map.of());
+        }
+
         /** Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score (GET /analytics/inbox) */
         public JsonNode stats(Map<String, ?> input) {
             return call("inboxIntel.stats", input);
@@ -1649,6 +4603,86 @@ public abstract class Api {
         /** Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score (GET /analytics/inbox) */
         public JsonNode stats() {
             return call("inboxIntel.stats", Map.of());
+        }
+
+        /** Inbox numbers as CSV (GET /inbox/stats/csv) */
+        public JsonNode statsCsv(Map<String, ?> input) {
+            return call("inboxIntel.statsCsv", input);
+        }
+
+        /** Inbox numbers as CSV (GET /inbox/stats/csv) */
+        public JsonNode statsCsv() {
+            return call("inboxIntel.statsCsv", Map.of());
+        }
+
+        /** Suggest a reply in the workspace's voice, from its knowledge base (POST /inbox/{id}/suggest) */
+        public JsonNode suggest(Map<String, ?> input) {
+            return call("inboxIntel.suggest", input);
+        }
+
+        /** Suggest a reply in the workspace's voice, from its knowledge base (POST /inbox/{id}/suggest) */
+        public JsonNode suggest() {
+            return call("inboxIntel.suggest", Map.of());
+        }
+
+        /** Summarise a long conversation (POST /inbox/{id}/summary) */
+        public JsonNode summary(Map<String, ?> input) {
+            return call("inboxIntel.summary", input);
+        }
+
+        /** Summarise a long conversation (POST /inbox/{id}/summary) */
+        public JsonNode summary() {
+            return call("inboxIntel.summary", Map.of());
+        }
+
+        /** Inbox teams and their members (GET /settings/inbox/teams) */
+        public JsonNode teamsList(Map<String, ?> input) {
+            return call("inboxIntel.teams.list", input);
+        }
+
+        /** Inbox teams and their members (GET /settings/inbox/teams) */
+        public JsonNode teamsList() {
+            return call("inboxIntel.teams.list", Map.of());
+        }
+
+        /** Delete an inbox team (DELETE /settings/inbox/teams/{id}) */
+        public JsonNode teamsRemove(Map<String, ?> input) {
+            return call("inboxIntel.teams.remove", input);
+        }
+
+        /** Delete an inbox team (DELETE /settings/inbox/teams/{id}) */
+        public JsonNode teamsRemove() {
+            return call("inboxIntel.teams.remove", Map.of());
+        }
+
+        /** Create a team, or with `id` change one (POST /settings/inbox/teams) */
+        public JsonNode teamsSave(Map<String, ?> input) {
+            return call("inboxIntel.teams.save", input);
+        }
+
+        /** Create a team, or with `id` change one (POST /settings/inbox/teams) */
+        public JsonNode teamsSave() {
+            return call("inboxIntel.teams.save", Map.of());
+        }
+
+        /** Group a period's comments into topics (POST /inbox/themes) */
+        public JsonNode themes(Map<String, ?> input) {
+            return call("inboxIntel.themes", input);
+        }
+
+        /** Group a period's comments into topics (POST /inbox/themes) */
+        public JsonNode themes() {
+            return call("inboxIntel.themes", Map.of());
+        }
+
+        /** Translate one incoming message (POST /inbox/{id}/messages/{messageId}/translate) */
+        public JsonNode translate(Map<String, ?> input) {
+            return call("inboxIntel.translate", input);
+        }
+
+        /** Translate one incoming message (POST /inbox/{id}/messages/{messageId}/translate) */
+        public JsonNode translate() {
+            return call("inboxIntel.translate", Map.of());
         }
     }
 
@@ -1675,6 +4709,109 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `knowledge`. */
+    public final class Knowledge {
+        /** Add a question and answer (POST /settings/knowledge/faqs) */
+        public JsonNode addFaq(Map<String, ?> input) {
+            return call("knowledge.addFaq", input);
+        }
+
+        /** Add a question and answer (POST /settings/knowledge/faqs) */
+        public JsonNode addFaq() {
+            return call("knowledge.addFaq", Map.of());
+        }
+
+        /** Add a TXT, MD or DOCX file (POST /settings/knowledge/files) */
+        public JsonNode addFile(Map<String, ?> input) {
+            return call("knowledge.addFile", input);
+        }
+
+        /** Add a TXT, MD or DOCX file (POST /settings/knowledge/files) */
+        public JsonNode addFile() {
+            return call("knowledge.addFile", Map.of());
+        }
+
+        /** Add a guidance or escalation rule (POST /settings/knowledge/rules) */
+        public JsonNode addRule(Map<String, ?> input) {
+            return call("knowledge.addRule", input);
+        }
+
+        /** Add a guidance or escalation rule (POST /settings/knowledge/rules) */
+        public JsonNode addRule() {
+            return call("knowledge.addRule", Map.of());
+        }
+
+        /** Add a web page, read now and every week (POST /settings/knowledge/sites) */
+        public JsonNode addSite(Map<String, ?> input) {
+            return call("knowledge.addSite", input);
+        }
+
+        /** Add a web page, read now and every week (POST /settings/knowledge/sites) */
+        public JsonNode addSite() {
+            return call("knowledge.addSite", Map.of());
+        }
+
+        /** Try the knowledge base on a question (GET /settings/knowledge/ask) */
+        public JsonNode ask(Map<String, ?> input) {
+            return call("knowledge.ask", input);
+        }
+
+        /** Try the knowledge base on a question (GET /settings/knowledge/ask) */
+        public JsonNode ask() {
+            return call("knowledge.ask", Map.of());
+        }
+
+        /** Get one knowledge entry with its text (GET /settings/knowledge/{id}) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("knowledge.get", input);
+        }
+
+        /** Get one knowledge entry with its text (GET /settings/knowledge/{id}) */
+        public JsonNode get() {
+            return call("knowledge.get", Map.of());
+        }
+
+        /** List the AI knowledge base (GET /settings/knowledge) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("knowledge.list", input);
+        }
+
+        /** List the AI knowledge base (GET /settings/knowledge) */
+        public JsonNode list() {
+            return call("knowledge.list", Map.of());
+        }
+
+        /** Read a website entry again (POST /settings/knowledge/{id}/refresh) */
+        public JsonNode refresh(Map<String, ?> input) {
+            return call("knowledge.refresh", input);
+        }
+
+        /** Read a website entry again (POST /settings/knowledge/{id}/refresh) */
+        public JsonNode refresh() {
+            return call("knowledge.refresh", Map.of());
+        }
+
+        /** Delete a knowledge entry (DELETE /settings/knowledge/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("knowledge.remove", input);
+        }
+
+        /** Delete a knowledge entry (DELETE /settings/knowledge/{id}) */
+        public JsonNode remove() {
+            return call("knowledge.remove", Map.of());
+        }
+
+        /** Rewrite a question or rule (PATCH /settings/knowledge/{id}) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("knowledge.update", input);
+        }
+
+        /** Rewrite a question or rule (PATCH /settings/knowledge/{id}) */
+        public JsonNode update() {
+            return call("knowledge.update", Map.of());
+        }
+    }
+
     /** Operations of `limits`. */
     public final class Limits {
         /** What a channel's platform allows and how much is used (GET /channels/{id}/limits) */
@@ -1690,6 +4827,26 @@ public abstract class Api {
 
     /** Operations of `links`. */
     public final class Links {
+        /** Claim a custom short-link domain (POST /links/domains) */
+        public JsonNode addDomain(Map<String, ?> input) {
+            return call("links.addDomain", input);
+        }
+
+        /** Claim a custom short-link domain (POST /links/domains) */
+        public JsonNode addDomain() {
+            return call("links.addDomain", Map.of());
+        }
+
+        /** Connect a shortener account (POST /links/shorteners) */
+        public JsonNode connectShortener(Map<String, ?> input) {
+            return call("links.connectShortener", input);
+        }
+
+        /** Connect a shortener account (POST /links/shorteners) */
+        public JsonNode connectShortener() {
+            return call("links.connectShortener", Map.of());
+        }
+
         /** Create a short link that is not tied to a post (POST /links) */
         public JsonNode create(Map<String, ?> input) {
             return call("links.create", input);
@@ -1720,6 +4877,76 @@ public abstract class Api {
             return call("links.remove", Map.of());
         }
 
+        /** Remove a custom short-link domain or its claim (DELETE /links/domains/{host}) */
+        public JsonNode removeDomain(Map<String, ?> input) {
+            return call("links.removeDomain", input);
+        }
+
+        /** Remove a custom short-link domain or its claim (DELETE /links/domains/{host}) */
+        public JsonNode removeDomain() {
+            return call("links.removeDomain", Map.of());
+        }
+
+        /** Disconnect a shortener (DELETE /links/shorteners/{id}) */
+        public JsonNode removeShortener(Map<String, ?> input) {
+            return call("links.removeShortener", input);
+        }
+
+        /** Disconnect a shortener (DELETE /links/shorteners/{id}) */
+        public JsonNode removeShortener() {
+            return call("links.removeShortener", Map.of());
+        }
+
+        /** Choose the shortener one channel's links go through (PUT /links/channels/{channelId}/shortener) */
+        public JsonNode setChannelShortener(Map<String, ?> input) {
+            return call("links.setChannelShortener", input);
+        }
+
+        /** Choose the shortener one channel's links go through (PUT /links/channels/{channelId}/shortener) */
+        public JsonNode setChannelShortener() {
+            return call("links.setChannelShortener", Map.of());
+        }
+
+        /** Set or clear one channel's UTM template (PUT /links/channels/{channelId}/utm) */
+        public JsonNode setChannelUtm(Map<String, ?> input) {
+            return call("links.setChannelUtm", input);
+        }
+
+        /** Set or clear one channel's UTM template (PUT /links/channels/{channelId}/utm) */
+        public JsonNode setChannelUtm() {
+            return call("links.setChannelUtm", Map.of());
+        }
+
+        /** Link settings: shortening, UTM templates, shorteners and custom domains (GET /links/settings) */
+        public JsonNode settings(Map<String, ?> input) {
+            return call("links.settings", input);
+        }
+
+        /** Link settings: shortening, UTM templates, shorteners and custom domains (GET /links/settings) */
+        public JsonNode settings() {
+            return call("links.settings", Map.of());
+        }
+
+        /** List the branded domains a shortener token can use (POST /links/shorteners/domains) */
+        public JsonNode shortenerDomains(Map<String, ?> input) {
+            return call("links.shortenerDomains", input);
+        }
+
+        /** List the branded domains a shortener token can use (POST /links/shorteners/domains) */
+        public JsonNode shortenerDomains() {
+            return call("links.shortenerDomains", Map.of());
+        }
+
+        /** List connected shorteners (Bitly, Rebrandly, Dub, Short.io) (GET /links/shorteners) */
+        public JsonNode shorteners(Map<String, ?> input) {
+            return call("links.shorteners", input);
+        }
+
+        /** List connected shorteners (Bitly, Rebrandly, Dub, Short.io) (GET /links/shorteners) */
+        public JsonNode shorteners() {
+            return call("links.shorteners", Map.of());
+        }
+
         /** Clicks per day and referrer, for one link or all of them (GET /links/stats) */
         public JsonNode stats(Map<String, ?> input) {
             return call("links.stats", input);
@@ -1728,6 +4955,332 @@ public abstract class Api {
         /** Clicks per day and referrer, for one link or all of them (GET /links/stats) */
         public JsonNode stats() {
             return call("links.stats", Map.of());
+        }
+
+        /** Change the workspace's link settings (PATCH /links/settings) */
+        public JsonNode updateSettings(Map<String, ?> input) {
+            return call("links.updateSettings", input);
+        }
+
+        /** Change the workspace's link settings (PATCH /links/settings) */
+        public JsonNode updateSettings() {
+            return call("links.updateSettings", Map.of());
+        }
+
+        /** Verify a claimed domain by its DNS records (POST /links/domains/{host}/verify) */
+        public JsonNode verifyDomain(Map<String, ?> input) {
+            return call("links.verifyDomain", input);
+        }
+
+        /** Verify a claimed domain by its DNS records (POST /links/domains/{host}/verify) */
+        public JsonNode verifyDomain() {
+            return call("links.verifyDomain", Map.of());
+        }
+    }
+
+    /** Operations of `listening`. */
+    public final class Listening {
+        /** Reply to, like or repost a hit (POST /listening/hits/{id}/act) */
+        public JsonNode actHit(Map<String, ?> input) {
+            return call("listening.actHit", input);
+        }
+
+        /** Reply to, like or repost a hit (POST /listening/hits/{id}/act) */
+        public JsonNode actHit() {
+            return call("listening.actHit", Map.of());
+        }
+
+        /** Reply to, like, repost or skip a watched post (POST /listening/feed/{id}/act) */
+        public JsonNode actPost(Map<String, ?> input) {
+            return call("listening.actPost", input);
+        }
+
+        /** Reply to, like, repost or skip a watched post (POST /listening/feed/{id}/act) */
+        public JsonNode actPost() {
+            return call("listening.actPost", Map.of());
+        }
+
+        /** Add an account to a watch list (POST /listening/lists/{listId}/accounts) */
+        public JsonNode addAccount(Map<String, ?> input) {
+            return call("listening.addAccount", input);
+        }
+
+        /** Add an account to a watch list (POST /listening/lists/{listId}/accounts) */
+        public JsonNode addAccount() {
+            return call("listening.addAccount", Map.of());
+        }
+
+        /** Draft a reply to a hit (POST /listening/hits/{id}/draft) */
+        public JsonNode draftHit(Map<String, ?> input) {
+            return call("listening.draftHit", input);
+        }
+
+        /** Draft a reply to a hit (POST /listening/hits/{id}/draft) */
+        public JsonNode draftHit() {
+            return call("listening.draftHit", Map.of());
+        }
+
+        /** Draft a reply to a watched post (POST /listening/feed/{id}/draft) */
+        public JsonNode draftPost(Map<String, ?> input) {
+            return call("listening.draftPost", input);
+        }
+
+        /** Draft a reply to a watched post (POST /listening/feed/{id}/draft) */
+        public JsonNode draftPost() {
+            return call("listening.draftPost", Map.of());
+        }
+
+        /** The engagement feed (GET /listening/feed) */
+        public JsonNode feed(Map<String, ?> input) {
+            return call("listening.feed", input);
+        }
+
+        /** The engagement feed (GET /listening/feed) */
+        public JsonNode feed() {
+            return call("listening.feed", Map.of());
+        }
+
+        /** Move a hit to the inbox (POST /listening/hits/{id}/inbox) */
+        public JsonNode hitToInbox(Map<String, ?> input) {
+            return call("listening.hitToInbox", input);
+        }
+
+        /** Move a hit to the inbox (POST /listening/hits/{id}/inbox) */
+        public JsonNode hitToInbox() {
+            return call("listening.hitToInbox", Map.of());
+        }
+
+        /** List listening hits (GET /listening/hits) */
+        public JsonNode hits(Map<String, ?> input) {
+            return call("listening.hits", input);
+        }
+
+        /** List listening hits (GET /listening/hits) */
+        public JsonNode hits() {
+            return call("listening.hits", Map.of());
+        }
+
+        /** List watch lists (GET /listening/lists) */
+        public JsonNode lists(Map<String, ?> input) {
+            return call("listening.lists", input);
+        }
+
+        /** List watch lists (GET /listening/lists) */
+        public JsonNode lists() {
+            return call("listening.lists", Map.of());
+        }
+
+        /** List the networks listening can search (GET /listening/networks) */
+        public JsonNode networks(Map<String, ?> input) {
+            return call("listening.networks", input);
+        }
+
+        /** List the networks listening can search (GET /listening/networks) */
+        public JsonNode networks() {
+            return call("listening.networks", Map.of());
+        }
+
+        /** List saved listening searches (GET /listening/queries) */
+        public JsonNode queries(Map<String, ?> input) {
+            return call("listening.queries", input);
+        }
+
+        /** List saved listening searches (GET /listening/queries) */
+        public JsonNode queries() {
+            return call("listening.queries", Map.of());
+        }
+
+        /** Refresh the engagement feed (POST /listening/feed/refresh) */
+        public JsonNode refreshFeed(Map<String, ?> input) {
+            return call("listening.refreshFeed", input);
+        }
+
+        /** Refresh the engagement feed (POST /listening/feed/refresh) */
+        public JsonNode refreshFeed() {
+            return call("listening.refreshFeed", Map.of());
+        }
+
+        /** Remove an account from its watch list (DELETE /listening/accounts/{id}) */
+        public JsonNode removeAccount(Map<String, ?> input) {
+            return call("listening.removeAccount", input);
+        }
+
+        /** Remove an account from its watch list (DELETE /listening/accounts/{id}) */
+        public JsonNode removeAccount() {
+            return call("listening.removeAccount", Map.of());
+        }
+
+        /** Delete a watch list (DELETE /listening/lists/{id}) */
+        public JsonNode removeList(Map<String, ?> input) {
+            return call("listening.removeList", input);
+        }
+
+        /** Delete a watch list (DELETE /listening/lists/{id}) */
+        public JsonNode removeList() {
+            return call("listening.removeList", Map.of());
+        }
+
+        /** Delete a saved search (DELETE /listening/queries/{id}) */
+        public JsonNode removeQuery(Map<String, ?> input) {
+            return call("listening.removeQuery", input);
+        }
+
+        /** Delete a saved search (DELETE /listening/queries/{id}) */
+        public JsonNode removeQuery() {
+            return call("listening.removeQuery", Map.of());
+        }
+
+        /** Run a saved search now (POST /listening/queries/{id}/run) */
+        public JsonNode runQuery(Map<String, ?> input) {
+            return call("listening.runQuery", input);
+        }
+
+        /** Run a saved search now (POST /listening/queries/{id}/run) */
+        public JsonNode runQuery() {
+            return call("listening.runQuery", Map.of());
+        }
+
+        /** Create or update a watch list (POST /listening/lists) */
+        public JsonNode saveList(Map<String, ?> input) {
+            return call("listening.saveList", input);
+        }
+
+        /** Create or update a watch list (POST /listening/lists) */
+        public JsonNode saveList() {
+            return call("listening.saveList", Map.of());
+        }
+
+        /** Create or update a saved listening search (POST /listening/queries) */
+        public JsonNode saveQuery(Map<String, ?> input) {
+            return call("listening.saveQuery", input);
+        }
+
+        /** Create or update a saved listening search (POST /listening/queries) */
+        public JsonNode saveQuery() {
+            return call("listening.saveQuery", Map.of());
+        }
+
+        /** Mark a watched account as key (PATCH /listening/accounts/{id}) */
+        public JsonNode setAccount(Map<String, ?> input) {
+            return call("listening.setAccount", input);
+        }
+
+        /** Mark a watched account as key (PATCH /listening/accounts/{id}) */
+        public JsonNode setAccount() {
+            return call("listening.setAccount", Map.of());
+        }
+
+        /** Set the state of hits (POST /listening/hits/state) */
+        public JsonNode setHitState(Map<String, ?> input) {
+            return call("listening.setHitState", input);
+        }
+
+        /** Set the state of hits (POST /listening/hits/state) */
+        public JsonNode setHitState() {
+            return call("listening.setHitState", Map.of());
+        }
+
+        /** Mention volume per day (GET /listening/volume) */
+        public JsonNode volume(Map<String, ?> input) {
+            return call("listening.volume", input);
+        }
+
+        /** Mention volume per day (GET /listening/volume) */
+        public JsonNode volume() {
+            return call("listening.volume", Map.of());
+        }
+    }
+
+    /** Operations of `lists`. */
+    public final class Lists {
+        /** Add posts to a content list (POST /publishing/lists/{id}/items) */
+        public JsonNode addItems(Map<String, ?> input) {
+            return call("lists.addItems", input);
+        }
+
+        /** Add posts to a content list (POST /publishing/lists/{id}/items) */
+        public JsonNode addItems() {
+            return call("lists.addItems", Map.of());
+        }
+
+        /** Export a content list as CSV (GET /publishing/lists/{id}/export) */
+        public JsonNode exportCsv(Map<String, ?> input) {
+            return call("lists.exportCsv", input);
+        }
+
+        /** Export a content list as CSV (GET /publishing/lists/{id}/export) */
+        public JsonNode exportCsv() {
+            return call("lists.exportCsv", Map.of());
+        }
+
+        /** List a content list's items (GET /publishing/lists/{id}/items) */
+        public JsonNode items(Map<String, ?> input) {
+            return call("lists.items", input);
+        }
+
+        /** List a content list's items (GET /publishing/lists/{id}/items) */
+        public JsonNode items() {
+            return call("lists.items", Map.of());
+        }
+
+        /** List content lists (GET /publishing/lists) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("lists.list", input);
+        }
+
+        /** List content lists (GET /publishing/lists) */
+        public JsonNode list() {
+            return call("lists.list", Map.of());
+        }
+
+        /** Delete a content list and its items (DELETE /publishing/lists/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("lists.remove", input);
+        }
+
+        /** Delete a content list and its items (DELETE /publishing/lists/{id}) */
+        public JsonNode remove() {
+            return call("lists.remove", Map.of());
+        }
+
+        /** Delete one item of a content list (DELETE /publishing/lists/items/{itemId}) */
+        public JsonNode removeItem(Map<String, ?> input) {
+            return call("lists.removeItem", input);
+        }
+
+        /** Delete one item of a content list (DELETE /publishing/lists/items/{itemId}) */
+        public JsonNode removeItem() {
+            return call("lists.removeItem", Map.of());
+        }
+
+        /** Reorder a content list (PUT /publishing/lists/{id}/order) */
+        public JsonNode reorder(Map<String, ?> input) {
+            return call("lists.reorder", input);
+        }
+
+        /** Reorder a content list (PUT /publishing/lists/{id}/order) */
+        public JsonNode reorder() {
+            return call("lists.reorder", Map.of());
+        }
+
+        /** Create or update a content list (POST /publishing/lists) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("lists.save", input);
+        }
+
+        /** Create or update a content list (POST /publishing/lists) */
+        public JsonNode save() {
+            return call("lists.save", Map.of());
+        }
+
+        /** Change one item of a content list (PATCH /publishing/lists/items/{itemId}) */
+        public JsonNode updateItem(Map<String, ?> input) {
+            return call("lists.updateItem", input);
+        }
+
+        /** Change one item of a content list (PATCH /publishing/lists/items/{itemId}) */
+        public JsonNode updateItem() {
+            return call("lists.updateItem", Map.of());
         }
     }
 
@@ -1795,10 +5348,30 @@ public abstract class Api {
         public JsonNode update() {
             return call("media.update", Map.of());
         }
+
+        /** Storage used and allowed (GET /media/storage) */
+        public JsonNode usage(Map<String, ?> input) {
+            return call("media.usage", input);
+        }
+
+        /** Storage used and allowed (GET /media/storage) */
+        public JsonNode usage() {
+            return call("media.usage", Map.of());
+        }
     }
 
     /** Operations of `mediaJobs`. */
     public final class MediaJobs {
+        /** Files with work under way or failed (GET /media/processing) */
+        public JsonNode active(Map<String, ?> input) {
+            return call("mediaJobs.active", input);
+        }
+
+        /** Files with work under way or failed (GET /media/processing) */
+        public JsonNode active() {
+            return call("mediaJobs.active", Map.of());
+        }
+
         /** Convert a file to fit a platform's media limits (POST /media/{id}/adjust) */
         public JsonNode adjust(Map<String, ?> input) {
             return call("mediaJobs.adjust", input);
@@ -1859,6 +5432,16 @@ public abstract class Api {
             return call("mediaJobs.job", Map.of());
         }
 
+        /** List the newest editing jobs (GET /media/jobs) */
+        public JsonNode jobs(Map<String, ?> input) {
+            return call("mediaJobs.jobs", input);
+        }
+
+        /** List the newest editing jobs (GET /media/jobs) */
+        public JsonNode jobs() {
+            return call("mediaJobs.jobs", Map.of());
+        }
+
         /** Choose a video's preview picture (POST /media/{id}/thumbnail) */
         public JsonNode setThumbnail(Map<String, ?> input) {
             return call("mediaJobs.setThumbnail", input);
@@ -1902,6 +5485,16 @@ public abstract class Api {
             return call("mediaOrganise.files.move", Map.of());
         }
 
+        /** Star a file, or set its note, caption, credit, source or expiry (PATCH /media/{id}/meta) */
+        public JsonNode filesSetMeta(Map<String, ?> input) {
+            return call("mediaOrganise.files.setMeta", input);
+        }
+
+        /** Star a file, or set its note, caption, credit, source or expiry (PATCH /media/{id}/meta) */
+        public JsonNode filesSetMeta() {
+            return call("mediaOrganise.files.setMeta", Map.of());
+        }
+
         /** List what uses a media file (GET /media/{id}/usage) */
         public JsonNode filesUsedBy(Map<String, ?> input) {
             return call("mediaOrganise.files.usedBy", input);
@@ -1910,6 +5503,16 @@ public abstract class Api {
         /** List what uses a media file (GET /media/{id}/usage) */
         public JsonNode filesUsedBy() {
             return call("mediaOrganise.files.usedBy", Map.of());
+        }
+
+        /** Copy a folder to another client (POST /media/folders/{id}/clone) */
+        public JsonNode foldersClone(Map<String, ?> input) {
+            return call("mediaOrganise.folders.clone", input);
+        }
+
+        /** Copy a folder to another client (POST /media/folders/{id}/clone) */
+        public JsonNode foldersClone() {
+            return call("mediaOrganise.folders.clone", Map.of());
         }
 
         /** Create a media folder (POST /media/folders) */
@@ -1993,8 +5596,51 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `mediaSubmit`. */
+    public final class MediaSubmit {
+        /** Make an upload link for contributors (POST /media/submit-links) */
+        public JsonNode create(Map<String, ?> input) {
+            return call("mediaSubmit.create", input);
+        }
+
+        /** Make an upload link for contributors (POST /media/submit-links) */
+        public JsonNode create() {
+            return call("mediaSubmit.create", Map.of());
+        }
+
+        /** List upload links for contributors (GET /media/submit-links) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("mediaSubmit.list", input);
+        }
+
+        /** List upload links for contributors (GET /media/submit-links) */
+        public JsonNode list() {
+            return call("mediaSubmit.list", Map.of());
+        }
+
+        /** Switch off an upload link (DELETE /media/submit-links/{id}) */
+        public JsonNode revoke(Map<String, ?> input) {
+            return call("mediaSubmit.revoke", input);
+        }
+
+        /** Switch off an upload link (DELETE /media/submit-links/{id}) */
+        public JsonNode revoke() {
+            return call("mediaSubmit.revoke", Map.of());
+        }
+    }
+
     /** Operations of `members`. */
     public final class Members {
+        /** Short handles for members without a name (GET /members/handles) */
+        public JsonNode handles(Map<String, ?> input) {
+            return call("members.handles", input);
+        }
+
+        /** Short handles for members without a name (GET /members/handles) */
+        public JsonNode handles() {
+            return call("members.handles", Map.of());
+        }
+
         /** List the workspace's members (GET /members) */
         public JsonNode list(Map<String, ?> input) {
             return call("members.list", input);
@@ -2041,6 +5687,16 @@ public abstract class Api {
             return call("notifications.feed", Map.of());
         }
 
+        /** Get the caller's email alerts (GET /notifications/alerts) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("notifications.get", input);
+        }
+
+        /** Get the caller's email alerts (GET /notifications/alerts) */
+        public JsonNode get() {
+            return call("notifications.get", Map.of());
+        }
+
         /** Mark every notification as read (POST /notifications/read) */
         public JsonNode markRead(Map<String, ?> input) {
             return call("notifications.markRead", input);
@@ -2049,6 +5705,46 @@ public abstract class Api {
         /** Mark every notification as read (POST /notifications/read) */
         public JsonNode markRead() {
             return call("notifications.markRead", Map.of());
+        }
+
+        /** Get the caller's notification matrix (GET /notifications/matrix) */
+        public JsonNode matrix(Map<String, ?> input) {
+            return call("notifications.matrix", input);
+        }
+
+        /** Get the caller's notification matrix (GET /notifications/matrix) */
+        public JsonNode matrix() {
+            return call("notifications.matrix", Map.of());
+        }
+
+        /** Switch one email alert for the caller (PUT /notifications/alerts/{kind}) */
+        public JsonNode setAlert(Map<String, ?> input) {
+            return call("notifications.setAlert", input);
+        }
+
+        /** Switch one email alert for the caller (PUT /notifications/alerts/{kind}) */
+        public JsonNode setAlert() {
+            return call("notifications.setAlert", Map.of());
+        }
+
+        /** Set one row of the caller's notification matrix (PUT /notifications/matrix/{kind}) */
+        public JsonNode setRoute(Map<String, ?> input) {
+            return call("notifications.setRoute", input);
+        }
+
+        /** Set one row of the caller's notification matrix (PUT /notifications/matrix/{kind}) */
+        public JsonNode setRoute() {
+            return call("notifications.setRoute", Map.of());
+        }
+
+        /** Count the caller's unread notifications (GET /notifications/unread) */
+        public JsonNode unread(Map<String, ?> input) {
+            return call("notifications.unread", input);
+        }
+
+        /** Count the caller's unread notifications (GET /notifications/unread) */
+        public JsonNode unread() {
+            return call("notifications.unread", Map.of());
         }
     }
 
@@ -2082,6 +5778,119 @@ public abstract class Api {
         /** Resume publishing, and say what happens to posts whose time passed (POST /publishing/resume) */
         public JsonNode resume() {
             return call("pause.resume", Map.of());
+        }
+    }
+
+    /** Operations of `planning`. */
+    public final class Planning {
+        /** Subscribe to an external calendar (iCal) (POST /publishing/calendars) */
+        public JsonNode calendarAdd(Map<String, ?> input) {
+            return call("planning.calendarAdd", input);
+        }
+
+        /** Subscribe to an external calendar (iCal) (POST /publishing/calendars) */
+        public JsonNode calendarAdd() {
+            return call("planning.calendarAdd", Map.of());
+        }
+
+        /** Fetch a calendar again now (POST /publishing/calendars/{id}/refresh) */
+        public JsonNode calendarRefresh(Map<String, ?> input) {
+            return call("planning.calendarRefresh", input);
+        }
+
+        /** Fetch a calendar again now (POST /publishing/calendars/{id}/refresh) */
+        public JsonNode calendarRefresh() {
+            return call("planning.calendarRefresh", Map.of());
+        }
+
+        /** Unsubscribe from a calendar (DELETE /publishing/calendars/{id}) */
+        public JsonNode calendarRemove(Map<String, ?> input) {
+            return call("planning.calendarRemove", input);
+        }
+
+        /** Unsubscribe from a calendar (DELETE /publishing/calendars/{id}) */
+        public JsonNode calendarRemove() {
+            return call("planning.calendarRemove", Map.of());
+        }
+
+        /** Rename, recolour or hide a calendar (PATCH /publishing/calendars/{id}) */
+        public JsonNode calendarUpdate(Map<String, ?> input) {
+            return call("planning.calendarUpdate", input);
+        }
+
+        /** Rename, recolour or hide a calendar (PATCH /publishing/calendars/{id}) */
+        public JsonNode calendarUpdate() {
+            return call("planning.calendarUpdate", Map.of());
+        }
+
+        /** List subscribed external calendars (GET /publishing/calendars) */
+        public JsonNode calendars(Map<String, ?> input) {
+            return call("planning.calendars", input);
+        }
+
+        /** List subscribed external calendars (GET /publishing/calendars) */
+        public JsonNode calendars() {
+            return call("planning.calendars", Map.of());
+        }
+
+        /** Calendar events besides posts (GET /publishing/calendar) */
+        public JsonNode events(Map<String, ?> input) {
+            return call("planning.events", input);
+        }
+
+        /** Calendar events besides posts (GET /publishing/calendar) */
+        public JsonNode events() {
+            return call("planning.events", Map.of());
+        }
+
+        /** Holiday countries shown on the calendar (GET /publishing/holidays) */
+        public JsonNode holidays(Map<String, ?> input) {
+            return call("planning.holidays", input);
+        }
+
+        /** Holiday countries shown on the calendar (GET /publishing/holidays) */
+        public JsonNode holidays() {
+            return call("planning.holidays", Map.of());
+        }
+
+        /** Choose holiday countries (PUT /publishing/holidays) */
+        public JsonNode holidaysSet(Map<String, ?> input) {
+            return call("planning.holidaysSet", input);
+        }
+
+        /** Choose holiday countries (PUT /publishing/holidays) */
+        public JsonNode holidaysSet() {
+            return call("planning.holidaysSet", Map.of());
+        }
+
+        /** Which media files posts already use (GET /media/used) */
+        public JsonNode mediaUsed(Map<String, ?> input) {
+            return call("planning.mediaUsed", input);
+        }
+
+        /** Which media files posts already use (GET /media/used) */
+        public JsonNode mediaUsed() {
+            return call("planning.mediaUsed", Map.of());
+        }
+
+        /** Delete a calendar note (DELETE /publishing/notes/{id}) */
+        public JsonNode noteRemove(Map<String, ?> input) {
+            return call("planning.noteRemove", input);
+        }
+
+        /** Delete a calendar note (DELETE /publishing/notes/{id}) */
+        public JsonNode noteRemove() {
+            return call("planning.noteRemove", Map.of());
+        }
+
+        /** Create or update a calendar note (POST /publishing/notes) */
+        public JsonNode noteSave(Map<String, ?> input) {
+            return call("planning.noteSave", input);
+        }
+
+        /** Create or update a calendar note (POST /publishing/notes) */
+        public JsonNode noteSave() {
+            return call("planning.noteSave", Map.of());
         }
     }
 
@@ -2171,6 +5980,19 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `postRepost`. */
+    public final class PostRepost {
+        /** Post a published Instagram reel again with a new cover (POST /posts/{id}/targets/{targetId}/repost) */
+        public JsonNode repost(Map<String, ?> input) {
+            return call("postRepost.repost", input);
+        }
+
+        /** Post a published Instagram reel again with a new cover (POST /posts/{id}/targets/{targetId}/repost) */
+        public JsonNode repost() {
+            return call("postRepost.repost", Map.of());
+        }
+    }
+
     /** Operations of `postRules`. */
     public final class PostRules {
         /** Get the workspace's post rules and custom fields (GET /posts/rules) */
@@ -2181,6 +6003,36 @@ public abstract class Api {
         /** Get the workspace's post rules and custom fields (GET /posts/rules) */
         public JsonNode get() {
             return call("postRules.get", Map.of());
+        }
+
+        /** Delete a custom post field (DELETE /settings/post-fields/{id}) */
+        public JsonNode removeField(Map<String, ?> input) {
+            return call("postRules.removeField", input);
+        }
+
+        /** Delete a custom post field (DELETE /settings/post-fields/{id}) */
+        public JsonNode removeField() {
+            return call("postRules.removeField", Map.of());
+        }
+
+        /** Set the workspace's post rules (PUT /settings/post-rules) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("postRules.save", input);
+        }
+
+        /** Set the workspace's post rules (PUT /settings/post-rules) */
+        public JsonNode save() {
+            return call("postRules.save", Map.of());
+        }
+
+        /** Create or update a custom post field (POST /settings/post-fields) */
+        public JsonNode saveField(Map<String, ?> input) {
+            return call("postRules.saveField", input);
+        }
+
+        /** Create or update a custom post field (POST /settings/post-fields) */
+        public JsonNode saveField() {
+            return call("postRules.saveField", Map.of());
         }
 
         /** Set the custom fields of a post (PUT /posts/{postId}/fields) */
@@ -2218,10 +6070,30 @@ public abstract class Api {
         public JsonNode add() {
             return call("postTags.add", Map.of());
         }
+
+        /** Take a tag off many posts, whatever their status (POST /tags/{tagId}/posts/remove) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("postTags.remove", input);
+        }
+
+        /** Take a tag off many posts, whatever their status (POST /tags/{tagId}/posts/remove) */
+        public JsonNode remove() {
+            return call("postTags.remove", Map.of());
+        }
     }
 
     /** Operations of `posts`. */
     public final class Posts {
+        /** The publish attempts of one channel of a post (GET /posts/{id}/targets/{targetId}/attempts) */
+        public JsonNode attempts(Map<String, ?> input) {
+            return call("posts.attempts", input);
+        }
+
+        /** The publish attempts of one channel of a post (GET /posts/{id}/targets/{targetId}/attempts) */
+        public JsonNode attempts() {
+            return call("posts.attempts", Map.of());
+        }
+
         /** Create or update up to 100 posts in one call (POST /posts/bulk) */
         public JsonNode bulk(Map<String, ?> input) {
             return call("posts.bulk", input);
@@ -2292,6 +6164,16 @@ public abstract class Api {
             return call("posts.patch", Map.of());
         }
 
+        /** How each channel will show a post (GET /posts/{id}/preview) */
+        public JsonNode preview(Map<String, ?> input) {
+            return call("posts.preview", input);
+        }
+
+        /** How each channel will show a post (GET /posts/{id}/preview) */
+        public JsonNode preview() {
+            return call("posts.preview", Map.of());
+        }
+
         /** Move a post to the trash, or remove it from some of its channels (DELETE /posts/{id}) */
         public JsonNode remove(Map<String, ?> input) {
             return call("posts.remove", input);
@@ -2350,6 +6232,49 @@ public abstract class Api {
         /** Check a post against each channel's rules without saving it (POST /posts/validate) */
         public JsonNode validate() {
             return call("posts.validate", Map.of());
+        }
+    }
+
+    /** Operations of `preferences`. */
+    public final class Preferences {
+        /** Get the caller's own display and quiet-hour choices (GET /notifications/preferences) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("preferences.get", input);
+        }
+
+        /** Get the caller's own display and quiet-hour choices (GET /notifications/preferences) */
+        public JsonNode get() {
+            return call("preferences.get", Map.of());
+        }
+
+        /** Set the caller's own timezone and clock (PUT /notifications/preferences/display) */
+        public JsonNode set(Map<String, ?> input) {
+            return call("preferences.set", input);
+        }
+
+        /** Set the caller's own timezone and clock (PUT /notifications/preferences/display) */
+        public JsonNode set() {
+            return call("preferences.set", Map.of());
+        }
+
+        /** Set the caller's interface language (PUT /notifications/preferences/language) */
+        public JsonNode setLanguage(Map<String, ?> input) {
+            return call("preferences.setLanguage", input);
+        }
+
+        /** Set the caller's interface language (PUT /notifications/preferences/language) */
+        public JsonNode setLanguage() {
+            return call("preferences.setLanguage", Map.of());
+        }
+
+        /** Set the caller's quiet hours and mail switch (PUT /notifications/preferences/quiet-hours) */
+        public JsonNode setNotify(Map<String, ?> input) {
+            return call("preferences.setNotify", input);
+        }
+
+        /** Set the caller's quiet hours and mail switch (PUT /notifications/preferences/quiet-hours) */
+        public JsonNode setNotify() {
+            return call("preferences.setNotify", Map.of());
         }
     }
 
@@ -2464,6 +6389,16 @@ public abstract class Api {
         public JsonNode status() {
             return call("queue.status", Map.of());
         }
+
+        /** Time zones of the channels' queues (GET /slots/zones) */
+        public JsonNode zones(Map<String, ?> input) {
+            return call("queue.zones", input);
+        }
+
+        /** Time zones of the channels' queues (GET /slots/zones) */
+        public JsonNode zones() {
+            return call("queue.zones", Map.of());
+        }
     }
 
     /** Operations of `recurring`. */
@@ -2486,6 +6421,16 @@ public abstract class Api {
         /** List recurring series (GET /posts/series) */
         public JsonNode list() {
             return call("recurring.list", Map.of());
+        }
+
+        /** Preview the next occurrences of each series (GET /posts/series/next) */
+        public JsonNode next(Map<String, ?> input) {
+            return call("recurring.next", input);
+        }
+
+        /** Preview the next occurrences of each series (GET /posts/series/next) */
+        public JsonNode next() {
+            return call("recurring.next", Map.of());
         }
 
         /** Skip the next occurrence, end a series, or delete it (DELETE /posts/series/{id}) */
@@ -2511,6 +6456,56 @@ public abstract class Api {
 
     /** Operations of `reports`. */
     public final class Reports {
+        /** Get a report's layout as blocks (GET /reports/{id}/blocks) */
+        public JsonNode blocksOf(Map<String, ?> input) {
+            return call("reports.blocksOf", input);
+        }
+
+        /** Get a report's layout as blocks (GET /reports/{id}/blocks) */
+        public JsonNode blocksOf() {
+            return call("reports.blocksOf", Map.of());
+        }
+
+        /** Make a PPTX or XLSX of a run (POST /reports/runs/{runId}/files) */
+        public JsonNode fileMake(Map<String, ?> input) {
+            return call("reports.fileMake", input);
+        }
+
+        /** Make a PPTX or XLSX of a run (POST /reports/runs/{runId}/files) */
+        public JsonNode fileMake() {
+            return call("reports.fileMake", Map.of());
+        }
+
+        /** Delete a generated report file (DELETE /reports/files/{id}) */
+        public JsonNode fileRemove(Map<String, ?> input) {
+            return call("reports.fileRemove", input);
+        }
+
+        /** Delete a generated report file (DELETE /reports/files/{id}) */
+        public JsonNode fileRemove() {
+            return call("reports.fileRemove", Map.of());
+        }
+
+        /** List generated report files (GET /reports/files) */
+        public JsonNode files(Map<String, ?> input) {
+            return call("reports.files", input);
+        }
+
+        /** List generated report files (GET /reports/files) */
+        public JsonNode files() {
+            return call("reports.files", Map.of());
+        }
+
+        /** Draft a report layout from a sentence (POST /reports/layout-from-prompt) */
+        public JsonNode fromPrompt(Map<String, ?> input) {
+            return call("reports.fromPrompt", input);
+        }
+
+        /** Draft a report layout from a sentence (POST /reports/layout-from-prompt) */
+        public JsonNode fromPrompt() {
+            return call("reports.fromPrompt", Map.of());
+        }
+
         /** Generate a report now (POST /reports/{id}/generate) */
         public JsonNode generate(Map<String, ?> input) {
             return call("reports.generate", input);
@@ -2531,6 +6526,26 @@ public abstract class Api {
             return call("reports.list", Map.of());
         }
 
+        /** Delete a report (DELETE /reports/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("reports.remove", input);
+        }
+
+        /** Delete a report (DELETE /reports/{id}) */
+        public JsonNode remove() {
+            return call("reports.remove", Map.of());
+        }
+
+        /** Withdraw a run's public link (DELETE /reports/runs/{runId}/share) */
+        public JsonNode revoke(Map<String, ?> input) {
+            return call("reports.revoke", input);
+        }
+
+        /** Withdraw a run's public link (DELETE /reports/runs/{runId}/share) */
+        public JsonNode revoke() {
+            return call("reports.revoke", Map.of());
+        }
+
         /** List generated reports, newest first (GET /reports/runs) */
         public JsonNode runs(Map<String, ?> input) {
             return call("reports.runs", input);
@@ -2539,6 +6554,99 @@ public abstract class Api {
         /** List generated reports, newest first (GET /reports/runs) */
         public JsonNode runs() {
             return call("reports.runs", Map.of());
+        }
+
+        /** Create or update a report (POST /reports) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("reports.save", input);
+        }
+
+        /** Create or update a report (POST /reports) */
+        public JsonNode save() {
+            return call("reports.save", Map.of());
+        }
+
+        /** Make a public link to a run (POST /reports/runs/{runId}/share) */
+        public JsonNode share(Map<String, ?> input) {
+            return call("reports.share", input);
+        }
+
+        /** Make a public link to a run (POST /reports/runs/{runId}/share) */
+        public JsonNode share() {
+            return call("reports.share", Map.of());
+        }
+
+        /** Draft the takeaways of a report (POST /reports/{id}/summary) */
+        public JsonNode summarise(Map<String, ?> input) {
+            return call("reports.summarise", input);
+        }
+
+        /** Draft the takeaways of a report (POST /reports/{id}/summary) */
+        public JsonNode summarise() {
+            return call("reports.summarise", Map.of());
+        }
+
+        /** Delete a saved template (DELETE /reports/templates/{id}) */
+        public JsonNode templateRemove(Map<String, ?> input) {
+            return call("reports.templateRemove", input);
+        }
+
+        /** Delete a saved template (DELETE /reports/templates/{id}) */
+        public JsonNode templateRemove() {
+            return call("reports.templateRemove", Map.of());
+        }
+
+        /** Save a layout as a template (POST /reports/templates) */
+        public JsonNode templateSave(Map<String, ?> input) {
+            return call("reports.templateSave", input);
+        }
+
+        /** Save a layout as a template (POST /reports/templates) */
+        public JsonNode templateSave() {
+            return call("reports.templateSave", Map.of());
+        }
+
+        /** List report templates (GET /reports/templates) */
+        public JsonNode templates(Map<String, ?> input) {
+            return call("reports.templates", input);
+        }
+
+        /** List report templates (GET /reports/templates) */
+        public JsonNode templates() {
+            return call("reports.templates", Map.of());
+        }
+
+        /** Mail the report to yourself (POST /reports/{id}/test-send) */
+        public JsonNode testSend(Map<String, ?> input) {
+            return call("reports.testSend", input);
+        }
+
+        /** Mail the report to yourself (POST /reports/{id}/test-send) */
+        public JsonNode testSend() {
+            return call("reports.testSend", Map.of());
+        }
+    }
+
+    /** Operations of `research`. */
+    public final class Research {
+        /** Check how a headline shows in search results (POST /ai/research/headline) */
+        public JsonNode headline(Map<String, ?> input) {
+            return call("research.headline", input);
+        }
+
+        /** Check how a headline shows in search results (POST /ai/research/headline) */
+        public JsonNode headline() {
+            return call("research.headline", Map.of());
+        }
+
+        /** Research a topic's keywords, questions and hashtags (POST /ai/research/topic) */
+        public JsonNode topic(Map<String, ?> input) {
+            return call("research.topic", input);
+        }
+
+        /** Research a topic's keywords, questions and hashtags (POST /ai/research/topic) */
+        public JsonNode topic() {
+            return call("research.topic", Map.of());
         }
     }
 
@@ -2595,6 +6703,29 @@ public abstract class Api {
         /** Store or replace the starting content of a channel set (POST /sets/templates) */
         public JsonNode save() {
             return call("setTemplates.save", Map.of());
+        }
+    }
+
+    /** Operations of `settings`. */
+    public final class Settings {
+        /** Get the workspace's scheduling settings (GET /settings) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("settings.get", input);
+        }
+
+        /** Get the workspace's scheduling settings (GET /settings) */
+        public JsonNode get() {
+            return call("settings.get", Map.of());
+        }
+
+        /** Change the workspace's scheduling settings (PATCH /settings) */
+        public JsonNode update(Map<String, ?> input) {
+            return call("settings.update", input);
+        }
+
+        /** Change the workspace's scheduling settings (PATCH /settings) */
+        public JsonNode update() {
+            return call("settings.update", Map.of());
         }
     }
 
@@ -2707,6 +6838,39 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `stock`. */
+    public final class Stock {
+        /** Import a stock result into the library (POST /media/stock) */
+        public JsonNode attach(Map<String, ?> input) {
+            return call("stock.attach", input);
+        }
+
+        /** Import a stock result into the library (POST /media/stock) */
+        public JsonNode attach() {
+            return call("stock.attach", Map.of());
+        }
+
+        /** Search stock media (GET /media/stock) */
+        public JsonNode search(Map<String, ?> input) {
+            return call("stock.search", input);
+        }
+
+        /** Search stock media (GET /media/stock) */
+        public JsonNode search() {
+            return call("stock.search", Map.of());
+        }
+
+        /** List stock media sources (GET /media/stock/sources) */
+        public JsonNode sources(Map<String, ?> input) {
+            return call("stock.sources", input);
+        }
+
+        /** List stock media sources (GET /media/stock/sources) */
+        public JsonNode sources() {
+            return call("stock.sources", Map.of());
+        }
+    }
+
     /** Operations of `tags`. */
     public final class Tags {
         /** List tags (GET /tags) */
@@ -2791,10 +6955,53 @@ public abstract class Api {
         public JsonNode update() {
             return call("tasks.update", Map.of());
         }
+
+        /** What is waiting for the caller (GET /posts/waiting) */
+        public JsonNode waiting(Map<String, ?> input) {
+            return call("tasks.waiting", input);
+        }
+
+        /** What is waiting for the caller (GET /posts/waiting) */
+        public JsonNode waiting() {
+            return call("tasks.waiting", Map.of());
+        }
+    }
+
+    /** Operations of `ugc`. */
+    public final class Ugc {
+        /** Find public Instagram posts to reuse (GET /media/ugc) */
+        public JsonNode find(Map<String, ?> input) {
+            return call("ugc.find", input);
+        }
+
+        /** Find public Instagram posts to reuse (GET /media/ugc) */
+        public JsonNode find() {
+            return call("ugc.find", Map.of());
+        }
+
+        /** Save a public post's media to the library (POST /media/ugc) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("ugc.save", input);
+        }
+
+        /** Save a public post's media to the library (POST /media/ugc) */
+        public JsonNode save() {
+            return call("ugc.save", Map.of());
+        }
     }
 
     /** Operations of `usage`. */
     public final class Usage {
+        /** The workspace's X credits balance and what one X post costs (GET /usage/credits) */
+        public JsonNode credits(Map<String, ?> input) {
+            return call("usage.credits", input);
+        }
+
+        /** The workspace's X credits balance and what one X post costs (GET /usage/credits) */
+        public JsonNode credits() {
+            return call("usage.credits", Map.of());
+        }
+
         /** The workspace's plan and what it has used of each limit (GET /usage) */
         public JsonNode get(Map<String, ?> input) {
             return call("usage.get", input);
@@ -2803,6 +7010,39 @@ public abstract class Api {
         /** The workspace's plan and what it has used of each limit (GET /usage) */
         public JsonNode get() {
             return call("usage.get", Map.of());
+        }
+    }
+
+    /** Operations of `views`. */
+    public final class Views {
+        /** List saved views (GET /posts/views) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("views.list", input);
+        }
+
+        /** List saved views (GET /posts/views) */
+        public JsonNode list() {
+            return call("views.list", Map.of());
+        }
+
+        /** Delete a saved view (DELETE /posts/views/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("views.remove", input);
+        }
+
+        /** Delete a saved view (DELETE /posts/views/{id}) */
+        public JsonNode remove() {
+            return call("views.remove", Map.of());
+        }
+
+        /** Create or update a saved view (POST /posts/views) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("views.save", input);
+        }
+
+        /** Create or update a saved view (POST /posts/views) */
+        public JsonNode save() {
+            return call("views.save", Map.of());
         }
     }
 
@@ -2818,6 +7058,16 @@ public abstract class Api {
             return call("watermarks.apply", Map.of());
         }
 
+        /** Set which watermark a channel stamps automatically (PUT /settings/watermarks/channels/{channelId}) */
+        public JsonNode assign(Map<String, ?> input) {
+            return call("watermarks.assign", input);
+        }
+
+        /** Set which watermark a channel stamps automatically (PUT /settings/watermarks/channels/{channelId}) */
+        public JsonNode assign() {
+            return call("watermarks.assign", Map.of());
+        }
+
         /** List the saved watermarks (GET /media/watermarks) */
         public JsonNode list(Map<String, ?> input) {
             return call("watermarks.list", input);
@@ -2826,6 +7076,26 @@ public abstract class Api {
         /** List the saved watermarks (GET /media/watermarks) */
         public JsonNode list() {
             return call("watermarks.list", Map.of());
+        }
+
+        /** Delete a watermark (DELETE /settings/watermarks/{id}) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("watermarks.remove", input);
+        }
+
+        /** Delete a watermark (DELETE /settings/watermarks/{id}) */
+        public JsonNode remove() {
+            return call("watermarks.remove", Map.of());
+        }
+
+        /** Create or update a watermark (POST /settings/watermarks) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("watermarks.save", input);
+        }
+
+        /** Create or update a watermark (POST /settings/watermarks) */
+        public JsonNode save() {
+            return call("watermarks.save", Map.of());
         }
     }
 
@@ -2919,6 +7189,32 @@ public abstract class Api {
         /** Change a webhook endpoint (PATCH /webhooks/{id}) */
         public JsonNode update() {
             return call("webhooks.update", Map.of());
+        }
+    }
+
+    /** Operations of `workspaceDeletion`. */
+    public final class WorkspaceDeletion {
+        /** Whether the workspace is scheduled for deletion (GET /settings/deletion) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("workspaceDeletion.get", input);
+        }
+
+        /** Whether the workspace is scheduled for deletion (GET /settings/deletion) */
+        public JsonNode get() {
+            return call("workspaceDeletion.get", Map.of());
+        }
+    }
+
+    /** Operations of `xCredits`. */
+    public final class XCredits {
+        /** X credits: balance, prices and the latest entries (GET /usage/credits/entries) */
+        public JsonNode status(Map<String, ?> input) {
+            return call("xCredits.status", input);
+        }
+
+        /** X credits: balance, prices and the latest entries (GET /usage/credits/entries) */
+        public JsonNode status() {
+            return call("xCredits.status", Map.of());
         }
     }
 }

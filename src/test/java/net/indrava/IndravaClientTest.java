@@ -22,7 +22,11 @@ import org.junit.jupiter.api.Test;
 class IndravaClientTest {
     record Seen(String method, String uri, String auth, String contentType, String idempotency, String body) {}
 
-    record Answer(int status, String body, String retryAfter) {}
+    record Answer(int status, String body, String retryAfter, String nextCursor) {
+        Answer(int status, String body, String retryAfter) {
+            this(status, body, retryAfter, null);
+        }
+    }
 
     private HttpServer server;
     private final List<Seen> seen = new CopyOnWriteArrayList<>();
@@ -39,6 +43,9 @@ class IndravaClientTest {
             Answer a = answers.remove(0);
             if (a.retryAfter() != null) {
                 ex.getResponseHeaders().add("Retry-After", a.retryAfter());
+            }
+            if (a.nextCursor() != null) {
+                ex.getResponseHeaders().add("X-Next-Cursor", a.nextCursor());
             }
             byte[] out = a.body().getBytes(StandardCharsets.UTF_8);
             ex.sendResponseHeaders(a.status(), out.length == 0 ? -1 : out.length);
@@ -154,6 +161,57 @@ class IndravaClientTest {
         assertEquals("/media/upload?clientId=c1", s.uri());
         assertTrue(s.contentType().startsWith("multipart/form-data; boundary="));
         assertTrue(s.body().contains("filename=\"a_b.png\""));
+    }
+
+    @Test
+    void pagesFollowXNextCursor() {
+        answers.add(new Answer(200, "[{\"id\":\"a\"}]", null, "n1"));
+        answer(200, "[]");
+        List<String> ids = new ArrayList<>();
+        for (JsonNode p : client().pages("posts.list", Map.of("limit", 2))) {
+            ids.add(p.get("id").asText());
+        }
+        assertEquals(List.of("a"), ids);
+        assertTrue(seen.get(1).uri().contains("cursor=n1"), seen.get(1).uri());
+    }
+
+    @Test
+    void waitUntilSettled() {
+        answer(200, "{\"status\":\"scheduled\"}");
+        answer(200, "{\"status\":\"partial\"}");
+        assertEquals("partial", client().waitUntilSettled("p1", Duration.ofMinutes(1)).get("status").asText());
+        assertEquals(List.of(Duration.ofSeconds(2)), slept);
+    }
+
+    @Test
+    void waitForMediaWaitsOut404() {
+        answer(404, "{}");
+        answer(200, "{\"id\":\"m1\"}");
+        assertEquals("m1", client().waitForMedia("m1", Duration.ofMinutes(1)).get("id").asText());
+    }
+
+    @Test
+    void importUrl() {
+        answer(200, "{\"id\":\"m1\"}");
+        client().importUrl("https://x.test/a.png", Map.of());
+        assertTrue(seen.get(0).body().contains("\"url\":\"https://x.test/a.png\""));
+    }
+
+    @Test
+    void uploadFileResumesAfterA409() throws Exception {
+        java.nio.file.Path f = java.nio.file.Files.createTempFile("up", ".bin");
+        java.nio.file.Files.writeString(f, "abcdef");
+        answer(200, "{\"id\":\"u1\",\"chunkBytes\":4,\"direct\":false}");
+        answer(409, "{\"offset\":2}");
+        answer(200, "{\"offset\":6}");
+        answer(200, "{\"id\":\"m1\"}");
+        List<Long> sent = new ArrayList<>();
+        JsonNode out = client().uploadFile(f, null, null, null, p -> sent.add(p.sent()));
+        java.nio.file.Files.delete(f);
+        assertEquals("m1", out.get("id").asText());
+        assertEquals(List.of(2L, 6L), sent);
+        assertEquals("cdef", seen.get(2).body());
+        assertEquals("/media/uploads/u1/complete", seen.get(3).uri());
     }
 
     @Test

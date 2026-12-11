@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The Java client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (270 of them, generated from [`openapi.json`](openapi.json)), uses `java.net.http` on Java 17+, and its
+public API (686 of them, generated from [`openapi.json`](openapi.json)), uses `java.net.http` on Java 17+, and its
 only dependency is Jackson.
 
 ## Install
@@ -13,12 +13,12 @@ only dependency is Jackson.
 <dependency>
   <groupId>net.indrava</groupId>
   <artifactId>indrava-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
 ```kotlin
-implementation("net.indrava:indrava-java:0.1.0")
+implementation("net.indrava:indrava-java:0.2.0")
 ```
 
 ## Quickstart
@@ -51,8 +51,10 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - Base URL: `.baseUrl("https://...")` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
 - Errors: a non-2xx answer throws `IndravaException` with `status()`, `body()`, `code()`, `data()` and `retryAfter()`.
 - Retries: a 429 is retried up to `maxRetries` (default 2) after the `Retry-After` seconds.
-- Paging: `client.pages("posts.list", Map.of("limit", 100))` iterates every item, following `cursor`.
+- Paging: `client.pages("posts.list", Map.of("limit", 100))` iterates every item, following the `X-Next-Cursor` header.
 - Uploads: `client.upload(bytes, "photo.png", "image/png", null)` returns the media item; use its `id` in `mediaIds`.
+- Large files: `client.uploadFile(Path.of("video.mp4"), null, null, null, null)` uses the resumable upload (resume, progress); `importUrl(url, Map.of())` and `waitForMedia(id, timeout)` add a file from a public address.
+- `client.waitUntilSettled(postId, Duration.ofMinutes(10))` polls until the post is published, failed or `partial`.
 - Your own `HttpClient` (proxy, TLS, executor): `.httpClient(...)`.
 
 ## Development

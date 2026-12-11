@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.nio.file.Path;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -27,7 +29,7 @@ import java.util.regex.Pattern;
  * {@code client.posts.list(Map.of("limit", 10))} or {@code client.call("posts.list", input)}.
  */
 public final class IndravaClient extends Api {
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.2.0";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
@@ -231,10 +233,14 @@ public final class IndravaClient extends Api {
                     if (last != null) {
                         q.put("cursor", last);
                     }
-                    JsonNode p = call(operation, q);
+                    Built b = buildRequest(operation, q);
+                    HttpResponse<String> res = exchange(b.method(), baseUrl + "/api/v1" + b.path(), Map.of(), new byte[0]);
+                    JsonNode p = decode(res);
                     size = p.size();
-                    done = size < limit;
-                    last = size > 0 ? p.get(size - 1).path("id").asText() : null;
+                    // the server says where the next page starts; an older one only fills the page
+                    String next = res.headers().firstValue("X-Next-Cursor").orElse("");
+                    done = next.isEmpty() && size < limit;
+                    last = !next.isEmpty() ? next : size > 0 ? p.get(size - 1).path("id").asText() : null;
                     page = p.iterator();
                 }
                 return true;
@@ -264,7 +270,144 @@ public final class IndravaClient extends Api {
         return send("POST", baseUrl + "/media/upload" + query, Map.of("Content-Type", "multipart/form-data; boundary=" + boundary), out.toByteArray());
     }
 
+    /** Progress of {@link #uploadFile}: keep {@code uploadId} to resume. */
+    public record UploadProgress(String uploadId, long sent, long size) {}
+
+    /**
+     * Adds a file of any size through the resumable upload, piece by piece (straight to the storage where the
+     * server offers it), going on from where it stopped after a dropped connection. {@code name}, {@code clientId},
+     * {@code resume} (the uploadId of an upload started earlier) and {@code onProgress} may be null.
+     */
+    public JsonNode uploadFile(Path path, String name, String clientId, String resume, Consumer<UploadProgress> onProgress) throws IOException {
+        String base = baseUrl + "/media/uploads";
+        try (RandomAccessFile file = new RandomAccessFile(path.toFile(), "r")) {
+            long size = file.length();
+            String id;
+            long offset;
+            int chunk;
+            boolean direct;
+            if (resume != null) {
+                id = resume;
+                offset = send("GET", base + "/" + id, Map.of(), new byte[0]).path("offset").asLong();
+                chunk = 16 * 1024 * 1024;
+                // a piece is 16 MB on every server so far; `direct` is found out by asking for a piece address
+                int probe = exchange("GET", base + "/" + id + "/part?offset=" + offset, Map.of(), new byte[0]).statusCode();
+                direct = probe >= 200 && probe < 300;
+            } else {
+                Map<String, Object> made = new LinkedHashMap<>();
+                made.put("name", name != null ? name : path.getFileName().toString());
+                made.put("size", size);
+                if (clientId != null) {
+                    made.put("clientId", clientId);
+                }
+                JsonNode m = send("POST", base, Map.of("Content-Type", "application/json"), JSON.writeValueAsBytes(made));
+                id = m.path("id").asText();
+                chunk = m.path("chunkBytes").asInt();
+                direct = m.path("direct").asBoolean();
+                offset = 0;
+            }
+            int failures = 0;
+            while (offset < size) {
+                byte[] piece = new byte[(int) Math.min(chunk, size - offset)];
+                file.seek(offset);
+                file.readFully(piece);
+                try {
+                    if (direct) {
+                        String url = send("GET", base + "/" + id + "/part?offset=" + offset, Map.of(), new byte[0]).path("url").asText();
+                        // a presigned address: our bearer must not go to the store
+                        HttpResponse<Void> put;
+                        try {
+                            put = http.send(HttpRequest.newBuilder(URI.create(url)).timeout(timeout).PUT(HttpRequest.BodyPublishers.ofByteArray(piece)).build(),
+                                    HttpResponse.BodyHandlers.discarding());
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                            throw new IOException("Interrupted", e);
+                        }
+                        if (put.statusCode() < 200 || put.statusCode() >= 300) {
+                            throw new IndravaException(put.statusCode(), JSON.createObjectNode().put("message", "The storage refused a piece"), null);
+                        }
+                        offset += piece.length;
+                    } else {
+                        HttpResponse<String> res = exchange("PATCH", base + "/" + id,
+                                Map.of("Upload-Offset", Long.toString(offset), "Content-Type", "application/offset+octet-stream"), piece);
+                        // 409: the server has more or less than we thought; it says how much
+                        JsonNode body = res.statusCode() == 409 ? JSON.readTree(res.body()) : decode(res);
+                        offset = body.path("offset").asLong(offset);
+                    }
+                    failures = 0;
+                } catch (IOException | IndravaException e) {
+                    boolean final_ = e instanceof IndravaException ie && ie.status() > 0 && ie.status() < 500 && ie.status() != 429;
+                    if (final_ || ++failures > 5) {
+                        throw e;
+                    }
+                    sleeper.accept(Duration.ofSeconds(1L << failures));
+                    // where the server is now: a piece that arrived before the line dropped is not sent again
+                    offset = send("GET", base + "/" + id, Map.of(), new byte[0]).path("offset").asLong();
+                }
+                if (onProgress != null) {
+                    onProgress.accept(new UploadProgress(id, offset, size));
+                }
+            }
+            return send("POST", base + "/" + id + "/complete", Map.of(), new byte[0]);
+        }
+    }
+
+    /** Adds a file from a public address ({@code POST /media/import}); {@code options} may be empty. */
+    public JsonNode importUrl(String url, Map<String, ?> options) {
+        Map<String, Object> input = new LinkedHashMap<>(options);
+        input.put("url", url);
+        return call("media.importUrl", input);
+    }
+
+    /** The file once the library has it: waits while {@code GET /media/{id}} answers 404. */
+    public JsonNode waitForMedia(String id, Duration timeout) {
+        return waitFor("media " + id, () -> {
+            try {
+                return call("media.get", Map.of("id", id));
+            } catch (IndravaException e) {
+                if (e.status() == 404) {
+                    return null;
+                }
+                throw e;
+            }
+        }, timeout);
+    }
+
+    /**
+     * The post once every channel is done: published, failed, partly published, or a draft again after its
+     * {@code mediaAsync} files failed. Polls {@code GET /posts/{id}} with a growing pause from 2 s to 30 s;
+     * throws IllegalStateException when {@code timeout} passes first.
+     */
+    public JsonNode waitUntilSettled(String postId, Duration timeout) {
+        return waitFor("post " + postId, () -> {
+            JsonNode p = call("posts.get", Map.of("id", postId));
+            String status = p.path("status").asText();
+            boolean settled = List.of("published", "failed", "partial").contains(status)
+                    || (status.equals("draft") && !p.path("draftProblem").isMissingNode() && !p.path("draftProblem").isNull());
+            return settled ? p : null;
+        }, timeout);
+    }
+
+    private JsonNode waitFor(String what, java.util.function.Supplier<JsonNode> poll, Duration timeout) {
+        long until = System.nanoTime() + timeout.toNanos();
+        for (Duration wait = Duration.ofSeconds(2);; wait = Duration.ofMillis(Math.min((long) (wait.toMillis() * 1.5), 30_000))) {
+            JsonNode found = poll.get();
+            if (found != null) {
+                return found;
+            }
+            if (System.nanoTime() + wait.toNanos() > until) {
+                throw new IllegalStateException("Timed out waiting for " + what);
+            }
+            sleeper.accept(wait);
+        }
+    }
+
     private JsonNode send(String method, String url, Map<String, String> headers, byte[] body) {
+        return decode(exchange(method, url, headers, body));
+    }
+
+    /** Sends with the bearer, retrying a 429 after its Retry-After. */
+    private HttpResponse<String> exchange(String method, String url, Map<String, String> headers, byte[] body) {
         for (int attempt = 0;; attempt++) {
             HttpRequest.Builder rb = HttpRequest.newBuilder(URI.create(url)).timeout(timeout)
                     .method(method, body.length == 0 ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofByteArray(body))
@@ -281,31 +424,35 @@ public final class IndravaClient extends Api {
                 Thread.currentThread().interrupt();
                 throw new IndravaException(0, JSON.createObjectNode().put("message", "Interrupted"), null);
             }
-            JsonNode decoded = null;
-            if (!res.body().isEmpty()) {
-                try {
-                    decoded = JSON.readTree(res.body());
-                } catch (IOException e) {
-                    decoded = JSON.createObjectNode().put("message", res.body().substring(0, Math.min(500, res.body().length())));
-                }
+            if (res.statusCode() != 429 || attempt >= maxRetries) {
+                return res;
             }
-            int status = res.statusCode();
-            if (status >= 200 && status < 300) {
-                return decoded;
-            }
-            Double wait = null;
-            if (status == 429) {
-                try {
-                    wait = res.headers().firstValue("Retry-After").map(Double::parseDouble).orElse(null);
-                } catch (NumberFormatException ignored) {
-                    // an HTTP-date Retry-After: fall back to one second
-                }
-                if (attempt < maxRetries) {
-                    sleeper.accept(Duration.ofMillis((long) (Math.min(wait != null ? wait : 1.0, 60.0) * 1000)));
-                    continue;
-                }
-            }
-            throw new IndravaException(status, decoded, wait);
+            Double wait = retryAfter(res);
+            sleeper.accept(Duration.ofMillis((long) (Math.min(wait != null ? wait : 1.0, 60.0) * 1000)));
         }
+    }
+
+    private static Double retryAfter(HttpResponse<String> res) {
+        try {
+            return res.headers().firstValue("Retry-After").map(Double::parseDouble).orElse(null);
+        } catch (NumberFormatException ignored) {
+            return null; // an HTTP-date Retry-After: the caller falls back to one second
+        }
+    }
+
+    private static JsonNode decode(HttpResponse<String> res) {
+        JsonNode decoded = null;
+        if (!res.body().isEmpty()) {
+            try {
+                decoded = JSON.readTree(res.body());
+            } catch (IOException e) {
+                decoded = JSON.createObjectNode().put("message", res.body().substring(0, Math.min(500, res.body().length())));
+            }
+        }
+        int status = res.statusCode();
+        if (status >= 200 && status < 300) {
+            return decoded;
+        }
+        throw new IndravaException(status, decoded, status == 429 ? retryAfter(res) : null);
     }
 }
