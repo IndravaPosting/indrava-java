@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The Java client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (686 of them, generated from [`openapi.json`](openapi.json)), uses `java.net.http` on Java 17+, and its
+public API (689 of them, generated from [`openapi.json`](openapi.json)), uses `java.net.http` on Java 17+, and its
 only dependency is Jackson.
 
 ## Install
@@ -13,12 +13,12 @@ only dependency is Jackson.
 <dependency>
   <groupId>net.indrava</groupId>
   <artifactId>indrava-java</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
 ```kotlin
-implementation("net.indrava:indrava-java:0.2.0")
+implementation("net.indrava:indrava-java:0.2.1")
 ```
 
 ## Quickstart

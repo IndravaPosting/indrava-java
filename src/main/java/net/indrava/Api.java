@@ -2672,6 +2672,16 @@ public abstract class Api {
             return call("channels.fieldOptions", Map.of());
         }
 
+        /** List the choices of one live settings field (GET /channels/{channelId}/options/{field}) */
+        public JsonNode fieldOptionsOf(Map<String, ?> input) {
+            return call("channels.fieldOptionsOf", input);
+        }
+
+        /** List the choices of one live settings field (GET /channels/{channelId}/options/{field}) */
+        public JsonNode fieldOptionsOf() {
+            return call("channels.fieldOptionsOf", Map.of());
+        }
+
         /** List the choices of a live settings field, the form's values in the body (POST /channels/{channelId}/options) */
         public JsonNode fieldOptionsQuery(Map<String, ?> input) {
             return call("channels.fieldOptionsQuery", input);
@@ -3168,6 +3178,16 @@ public abstract class Api {
         /** Get a hosted link that signs a channel in again (POST /channels/{channelId}/reconnect) */
         public JsonNode reconnect() {
             return call("connections.reconnect", Map.of());
+        }
+
+        /** Stop using the workspace's own app for a platform (DELETE /channels/own-app/{provider}) */
+        public JsonNode removeClient(Map<String, ?> input) {
+            return call("connections.removeClient", input);
+        }
+
+        /** Stop using the workspace's own app for a platform (DELETE /channels/own-app/{provider}) */
+        public JsonNode removeClient() {
+            return call("connections.removeClient", Map.of());
         }
 
         /** Use the workspace's own app for a platform (PUT /channels/own-app/{provider}) */
@@ -4855,6 +4875,16 @@ public abstract class Api {
         /** Create a short link that is not tied to a post (POST /links) */
         public JsonNode create() {
             return call("links.create", Map.of());
+        }
+
+        /** How to set up a custom short-link domain (GET /links/domains/{host}/setup) */
+        public JsonNode domainSetup(Map<String, ?> input) {
+            return call("links.domainSetup", input);
+        }
+
+        /** How to set up a custom short-link domain (GET /links/domains/{host}/setup) */
+        public JsonNode domainSetup() {
+            return call("links.domainSetup", Map.of());
         }
 
         /** List short links with their clicks, newest first (GET /links) */
