@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * {@code client.posts.list(Map.of("limit", 10))} or {@code client.call("posts.list", input)}.
  */
 public final class IndravaClient extends Api {
-    public static final String VERSION = "0.2.5";
+    public static final String VERSION = "0.2.6";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
@@ -394,7 +394,8 @@ public final class IndravaClient extends Api {
     }
 
     /**
-     * Channel ids for one word as the CLI's {@code --channel} takes it: an id, {@code all}, a channel set's
+     * Channel ids for one word as the CLI's {@code --channel} takes it: an id, {@code all} (every channel but
+     * partner/broadcast ones), {@code all+broadcast} (those too), a channel set's
      * name (all its channels), or one channel by platform ({@code instagram}), {@code @handle} or name.
      *
      * @param channels the answer of {@code channels.list}
@@ -440,7 +441,12 @@ public final class IndravaClient extends Api {
                 found.stream().map(c -> c.path("id").asText() + " (" + c.path("provider").asText() + " " + c.path("name").asText() + ")").toList()));
     }
 
-    /** Channel ids for words as {@link #matchChannels} takes them, without duplicates. */
+    /**
+     * Channel ids for words as {@link #matchChannels} takes them, without duplicates.
+     * Only ids come back: when the words were anything but {@code all} alone, add
+     * {@code "includeBroadcast": true} to the post, or the API answers 400 {@code broadcast_not_confirmed}
+     * for a partner channel.
+     */
     public List<String> resolveChannels(List<String> words) {
         JsonNode channels = call("channels.list", Map.of("status", "active"));
         JsonNode sets;
