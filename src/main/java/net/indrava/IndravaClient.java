@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * {@code client.posts.list(Map.of("limit", 10))} or {@code client.call("posts.list", input)}.
  */
 public final class IndravaClient extends Api {
-    public static final String VERSION = "0.2.2";
+    public static final String VERSION = "0.2.3";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
@@ -386,6 +386,70 @@ public final class IndravaClient extends Api {
                     || (status.equals("draft") && !p.path("draftProblem").isMissingNode() && !p.path("draftProblem").isNull());
             return settled ? p : null;
         }, timeout);
+    }
+
+    private static boolean same(JsonNode a, String b) {
+        return a != null && a.isTextual() && !a.asText().isEmpty()
+                && a.asText().replaceFirst("^@", "").equalsIgnoreCase(b.replaceFirst("^@", ""));
+    }
+
+    /**
+     * Channel ids for one word as the CLI's {@code --channel} takes it: an id, {@code all}, a channel set's
+     * name (all its channels), or one channel by platform ({@code instagram}), {@code @handle} or name.
+     *
+     * @param channels the answer of {@code channels.list}
+     * @param sets the answer of {@code channelSets.list}
+     * @throws IllegalArgumentException when the word matches several channels (or none), listing them
+     */
+    public static List<String> matchChannels(String word, JsonNode channels, JsonNode sets) {
+        List<JsonNode> all = new ArrayList<>();
+        channels.forEach(all::add);
+        if (word.equals("all")) {
+            return all.stream().map(c -> c.path("id").asText()).toList();
+        }
+        if (all.stream().anyMatch(c -> c.path("id").asText().equals(word))) {
+            return List.of(word);
+        }
+        for (JsonNode x : sets) {
+            if (same(x.get("name"), word)) {
+                List<String> ids = new ArrayList<>();
+                x.path("channelIds").forEach(i -> ids.add(i.asText()));
+                return ids;
+            }
+        }
+        List<JsonNode> found;
+        if (word.startsWith("@")) {
+            found = all.stream().filter(c -> same(c.get("handle"), word)).toList();
+        } else {
+            found = all.stream().filter(c -> c.path("provider").asText().equals(word)).toList();
+            if (found.isEmpty()) {
+                found = all.stream().filter(c -> same(c.get("name"), word) || same(c.get("handle"), word)).toList();
+            }
+        }
+        if (found.size() == 1) {
+            return List.of(found.get(0).path("id").asText());
+        }
+        if (found.isEmpty()) {
+            throw new IllegalArgumentException("No channel matches \"" + word + "\"");
+        }
+        throw new IllegalArgumentException("\"" + word + "\" matches " + found.size() + " channels: " + String.join(", ",
+                found.stream().map(c -> c.path("id").asText() + " (" + c.path("provider").asText() + " " + c.path("name").asText() + ")").toList()));
+    }
+
+    /** Channel ids for words as {@link #matchChannels} takes them, without duplicates. */
+    public List<String> resolveChannels(List<String> words) {
+        JsonNode channels = call("channels.list", Map.of("status", "active"));
+        JsonNode sets;
+        try {
+            sets = call("channelSets.list", Map.of());
+        } catch (IndravaException e) {
+            sets = JSON.createArrayNode();
+        }
+        java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>();
+        for (String w : words) {
+            ids.addAll(matchChannels(w, channels, sets));
+        }
+        return List.copyOf(ids);
     }
 
     private JsonNode waitFor(String what, java.util.function.Supplier<JsonNode> poll, Duration timeout) {

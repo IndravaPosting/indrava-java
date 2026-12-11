@@ -30,6 +30,7 @@ public abstract class Api {
     public final Campaigns campaigns = new Campaigns();
     public final ChannelMove channelMove = new ChannelMove();
     public final ChannelSets channelSets = new ChannelSets();
+    public final ChannelTemplates channelTemplates = new ChannelTemplates();
     public final Channels channels = new Channels();
     public final Clients clients = new Clients();
     public final Comments comments = new Comments();
@@ -55,6 +56,7 @@ public abstract class Api {
     public final Info info = new Info();
     public final Knowledge knowledge = new Knowledge();
     public final Limits limits = new Limits();
+    public final LinkDns linkDns = new LinkDns();
     public final Links links = new Links();
     public final Listening listening = new Listening();
     public final Lists lists = new Lists();
@@ -2630,6 +2632,39 @@ public abstract class Api {
         }
     }
 
+    /** Operations of `channelTemplates`. */
+    public final class ChannelTemplates {
+        /** Get a channel's post template (GET /channels/{channelId}/template) */
+        public JsonNode get(Map<String, ?> input) {
+            return call("channelTemplates.get", input);
+        }
+
+        /** Get a channel's post template (GET /channels/{channelId}/template) */
+        public JsonNode get() {
+            return call("channelTemplates.get", Map.of());
+        }
+
+        /** Remove a channel's post template (DELETE /channels/{channelId}/template) */
+        public JsonNode remove(Map<String, ?> input) {
+            return call("channelTemplates.remove", input);
+        }
+
+        /** Remove a channel's post template (DELETE /channels/{channelId}/template) */
+        public JsonNode remove() {
+            return call("channelTemplates.remove", Map.of());
+        }
+
+        /** Set a channel's post template (PUT /channels/{channelId}/template) */
+        public JsonNode save(Map<String, ?> input) {
+            return call("channelTemplates.save", input);
+        }
+
+        /** Set a channel's post template (PUT /channels/{channelId}/template) */
+        public JsonNode save() {
+            return call("channelTemplates.save", Map.of());
+        }
+    }
+
     /** Operations of `channels`. */
     public final class Channels {
         /** Connect a channel with credential fields (POST /channels/connect) */
@@ -4842,6 +4877,29 @@ public abstract class Api {
         /** What a channel's platform allows and how much is used (GET /channels/{id}/limits) */
         public JsonNode channel() {
             return call("limits.channel", Map.of());
+        }
+    }
+
+    /** Operations of `linkDns`. */
+    public final class LinkDns {
+        /** Add a domain's DNS records through a Cloudflare API token, then verify (POST /links/domains/{host}/dns/cloudflare) */
+        public JsonNode cloudflare(Map<String, ?> input) {
+            return call("linkDns.cloudflare", input);
+        }
+
+        /** Add a domain's DNS records through a Cloudflare API token, then verify (POST /links/domains/{host}/dns/cloudflare) */
+        public JsonNode cloudflare() {
+            return call("linkDns.cloudflare", Map.of());
+        }
+
+        /** A Domain Connect link that adds a domain's DNS records (GET /links/domains/{host}/dns/domain-connect) */
+        public JsonNode domainConnect(Map<String, ?> input) {
+            return call("linkDns.domainConnect", input);
+        }
+
+        /** A Domain Connect link that adds a domain's DNS records (GET /links/domains/{host}/dns/domain-connect) */
+        public JsonNode domainConnect() {
+            return call("linkDns.domainConnect", Map.of());
         }
     }
 

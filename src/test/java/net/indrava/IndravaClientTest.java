@@ -184,6 +184,28 @@ class IndravaClientTest {
     }
 
     @Test
+    void matchChannels() throws Exception {
+        ObjectMapper m = new ObjectMapper();
+        JsonNode chs = m.readTree("[{\"id\":\"c1\",\"name\":\"Crossly\",\"provider\":\"instagram\",\"handle\":\"crosslycommerce\"},"
+                + "{\"id\":\"c2\",\"name\":\"Crossly\",\"provider\":\"tiktok\",\"handle\":null}]");
+        JsonNode sets = m.readTree("[{\"name\":\"Launch\",\"channelIds\":[\"c2\"]}]");
+        assertEquals(List.of("c1"), IndravaClient.matchChannels("@crosslycommerce", chs, sets));
+        assertEquals(List.of("c2"), IndravaClient.matchChannels("tiktok", chs, sets));
+        assertEquals(List.of("c2"), IndravaClient.matchChannels("launch", chs, sets));
+        assertEquals(List.of("c1", "c2"), IndravaClient.matchChannels("all", chs, sets));
+        assertTrue(assertThrows(IllegalArgumentException.class, () -> IndravaClient.matchChannels("crossly", chs, sets)).getMessage().contains("matches 2"));
+        assertTrue(assertThrows(IllegalArgumentException.class, () -> IndravaClient.matchChannels("x", chs, sets)).getMessage().contains("No channel"));
+    }
+
+    @Test
+    void resolveChannels() {
+        answer(200, "[{\"id\":\"c1\",\"name\":\"A\",\"provider\":\"x\",\"handle\":\"a\"}]");
+        answer(200, "[{\"id\":\"s\",\"name\":\"S\",\"channelIds\":[\"c1\"]}]");
+        assertEquals(List.of("c1"), client().resolveChannels(List.of("x", "S", "@a")));
+        assertTrue(seen.get(0).uri().contains("status=active"));
+    }
+
+    @Test
     void waitForMediaWaitsOut404() {
         answer(404, "{}");
         answer(200, "{\"id\":\"m1\"}");
