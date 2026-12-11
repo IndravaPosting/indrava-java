@@ -2644,6 +2644,26 @@ public abstract class Api {
             return call("channelTemplates.get", Map.of());
         }
 
+        /** List every channel's post template (GET /channels/templates) */
+        public JsonNode list(Map<String, ?> input) {
+            return call("channelTemplates.list", input);
+        }
+
+        /** List every channel's post template (GET /channels/templates) */
+        public JsonNode list() {
+            return call("channelTemplates.list", Map.of());
+        }
+
+        /** Change part of a channel's post template (PATCH /channels/{channelId}/template) */
+        public JsonNode patch(Map<String, ?> input) {
+            return call("channelTemplates.patch", input);
+        }
+
+        /** Change part of a channel's post template (PATCH /channels/{channelId}/template) */
+        public JsonNode patch() {
+            return call("channelTemplates.patch", Map.of());
+        }
+
         /** Remove a channel's post template (DELETE /channels/{channelId}/template) */
         public JsonNode remove(Map<String, ?> input) {
             return call("channelTemplates.remove", input);
@@ -2662,6 +2682,16 @@ public abstract class Api {
         /** Set a channel's post template (PUT /channels/{channelId}/template) */
         public JsonNode save() {
             return call("channelTemplates.save", Map.of());
+        }
+
+        /** Set the post template of many channels (PUT /channels/templates) */
+        public JsonNode saveMany(Map<String, ?> input) {
+            return call("channelTemplates.saveMany", input);
+        }
+
+        /** Set the post template of many channels (PUT /channels/templates) */
+        public JsonNode saveMany() {
+            return call("channelTemplates.saveMany", Map.of());
         }
     }
 
@@ -4915,6 +4945,16 @@ public abstract class Api {
             return call("links.addDomain", Map.of());
         }
 
+        /** Apply a link preset (POST /links/presets/{name}/apply) */
+        public JsonNode applyPreset(Map<String, ?> input) {
+            return call("links.applyPreset", input);
+        }
+
+        /** Apply a link preset (POST /links/presets/{name}/apply) */
+        public JsonNode applyPreset() {
+            return call("links.applyPreset", Map.of());
+        }
+
         /** Connect a shortener account (POST /links/shorteners) */
         public JsonNode connectShortener(Map<String, ?> input) {
             return call("links.connectShortener", input);
@@ -4955,6 +4995,16 @@ public abstract class Api {
             return call("links.list", Map.of());
         }
 
+        /** List the link presets (GET /links/presets) */
+        public JsonNode presets(Map<String, ?> input) {
+            return call("links.presets", input);
+        }
+
+        /** List the link presets (GET /links/presets) */
+        public JsonNode presets() {
+            return call("links.presets", Map.of());
+        }
+
         /** Delete a short link (DELETE /links/{id}) */
         public JsonNode remove(Map<String, ?> input) {
             return call("links.remove", input);
@@ -4985,6 +5035,16 @@ public abstract class Api {
             return call("links.removeShortener", Map.of());
         }
 
+        /** The UTM tags one channel's links would get (GET /links/utm/resolve) */
+        public JsonNode resolveUtm(Map<String, ?> input) {
+            return call("links.resolveUtm", input);
+        }
+
+        /** The UTM tags one channel's links would get (GET /links/utm/resolve) */
+        public JsonNode resolveUtm() {
+            return call("links.resolveUtm", Map.of());
+        }
+
         /** Choose the shortener one channel's links go through (PUT /links/channels/{channelId}/shortener) */
         public JsonNode setChannelShortener(Map<String, ?> input) {
             return call("links.setChannelShortener", input);
@@ -5003,6 +5063,16 @@ public abstract class Api {
         /** Set or clear one channel's UTM template (PUT /links/channels/{channelId}/utm) */
         public JsonNode setChannelUtm() {
             return call("links.setChannelUtm", Map.of());
+        }
+
+        /** Set the UTM template of many channels (PUT /links/channels/utm) */
+        public JsonNode setManyChannelUtm(Map<String, ?> input) {
+            return call("links.setManyChannelUtm", input);
+        }
+
+        /** Set the UTM template of many channels (PUT /links/channels/utm) */
+        public JsonNode setManyChannelUtm() {
+            return call("links.setManyChannelUtm", Map.of());
         }
 
         /** Link settings: shortening, UTM templates, shorteners and custom domains (GET /links/settings) */
